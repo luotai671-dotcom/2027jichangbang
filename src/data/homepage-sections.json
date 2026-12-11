@@ -1,0 +1,965 @@
+{
+  "schema_version": "2.0.0",
+  "total_sections": 20,
+  "sections": [
+    {
+      "id": "section-01",
+      "order": 1,
+      "title": "2027机场推荐综合指南",
+      "description": "围绕第一核心词「机场推荐」，建立全局选型决策树、四维筛选标准与主备容灾组合方案。",
+      "targetKeyword": "机场推荐",
+      "sectionUrl": "/airport-recommendation/",
+      "items": [
+        {
+          "articleId": "art-01-01",
+          "title": "机场推荐应该看哪些指标？2027年四维客观筛选标准",
+          "summary": "从传输线路、月付灵活性、现代协议支持与公开参数透明度四个维度，建立可验证的机场筛选框架。",
+          "url": "/airport-recommendation/airport-selection-metrics-2027/",
+          "tag": "机场推荐标准",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        },
+        {
+          "articleId": "art-new-01",
+          "title": "2027机场推荐终极决策树：按预算、运营商宽带与使用场景一步选型",
+          "summary": "选机场不必看上百个参数，按「使用场景 → 月付预算 → 专线/协议核查 → 单月晚高峰实测」四步决策树即可快速收敛到1-2家候选品牌。",
+          "url": "/airport-recommendation/decision-tree-2027/",
+          "tag": "2027机场推荐指南",
+          "status": "待人工审核",
+          "readingTime": "6 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        },
+        {
+          "articleId": "art-new-02",
+          "title": "如何搭建「主力+备用」双机场容灾组合？工作与科研不断网方案",
+          "summary": "再稳定的机场也无法免疫上游机房维护或区域性网络波动；将年付预算拆为「主力月付+低价备用月付」是最实用的断网保险。",
+          "url": "/airport-recommendation/primary-backup-setup/",
+          "tag": "双机场备用方案",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "id": "section-02",
+      "order": 2,
+      "title": "机场品牌排行榜与选择参考",
+      "description": "拆解 1–23 家固定商业展示顺序的阅读方法、横向比较维度与常见榜单反常识。",
+      "targetKeyword": "机场排行榜",
+      "sectionUrl": "/airport-ranking/",
+      "items": [
+        {
+          "articleId": "art-03-01",
+          "title": "2027机场排行榜说明：商业展示顺序与客观实测排名的严格边界",
+          "summary": "2027机场榜第1至第23名属于固定商业展示顺序，绝不伪装成客观测速排名；所有实测结论须待真实测试证据补充后独立披露。",
+          "url": "/airport-ranking/2027/",
+          "tag": "机场排行榜",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        },
+        {
+          "articleId": "art-03-03",
+          "title": "机场品牌比较方法：如何把23家品牌放在同一维度横向评估",
+          "summary": "横向比较机场品牌时，必须先统一月付口径与折后价格，再结合协议支持与实测证据状态进行分层筛选。",
+          "url": "/airport-ranking/comparison-methodology/",
+          "tag": "机场品牌对比",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        },
+        {
+          "articleId": "art-new-03",
+          "title": "看懂机场排行榜的四个反常识：为什么高排位不等于适合所有宽带",
+          "summary": "排行榜的价值在于结构化缩小候选范围，而非代替个人判断；排第1位或第20位的好坏，必须结合你的本地宽带、月预算与流量需求来衡量。",
+          "url": "/airport-ranking/how-to-read-rankings/",
+          "tag": "机场排名怎么看",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "id": "section-03",
+      "order": 3,
+      "title": "高性价比机场推荐",
+      "description": "聚焦 10–18 元均衡价位段的单位流量成本、1x 倍率占比与稳定性平衡。",
+      "targetKeyword": "高性价比机场推荐",
+      "sectionUrl": "/airport-recommendation/value-criteria/",
+      "items": [
+        {
+          "articleId": "art-02-03",
+          "title": "高性价比机场的判断标准是什么？如何科学比较不同套餐性价比",
+          "summary": "高性价比不等于绝对低价，而是「实际每GB有效成本」与「晚高峰可用率」之间的最优平衡。",
+          "url": "/airport-recommendation/value-criteria/",
+          "tag": "性价比机场",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        },
+        {
+          "articleId": "art-04-03",
+          "title": "如何计算机场实际使用成本？流量倍率、优惠码与重置周期全拆解",
+          "summary": "计算真实使用成本需同步计入优惠码折后实付、主力节点流量倍率以及每月有效使用天数，防止被标称大流量误导。",
+          "url": "/airport-pricing/effective-cost-calculation/",
+          "tag": "机场套餐对比",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        },
+        {
+          "articleId": "art-new-04",
+          "title": "15元至18元中档高性价比机场怎么选？均衡带宽与稳定性取舍",
+          "summary": "15-18元月付档位避开了极低价段的过度超售压力，又远低于20-30元以上高价档，是多数个人高频办公与科研用户的均衡甜点区间。",
+          "url": "/airport-recommendation/mid-tier-value-guide/",
+          "tag": "高性价比机场推荐",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "id": "section-04",
+      "order": 4,
+      "title": "便宜机场与低预算选购",
+      "description": "面向学生与轻量检索用户，拆解 8–10 元入门月付机场的适用边界与防踩坑要点。",
+      "targetKeyword": "便宜机场推荐",
+      "sectionUrl": "/airport-ranking/budget/",
+      "items": [
+        {
+          "articleId": "art-01-03",
+          "title": "低预算用户如何选择机场？8元至15元档位成本与避坑分析",
+          "summary": "低预算用户选型应把「有效可用流量」与「月付灵活性」放在第一位，避免为了极低年付单价承担过高的跑路与降速风险。",
+          "url": "/airport-recommendation/low-budget-selection-guide/",
+          "tag": "低预算用户如何选择机场？",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        },
+        {
+          "articleId": "art-02-01",
+          "title": "低价机场和高价机场有什么区别？成本结构与晚高峰体验拆解",
+          "summary": "低价与高价机场的核心差距主要体现在跨境专线成本、单节点用户密度、IP风控纯净度与运维冗余投入上。",
+          "url": "/airport-recommendation/cheap-vs-premium-airports/",
+          "tag": "便宜机场推荐",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        },
+        {
+          "articleId": "art-04-01",
+          "title": "低价机场套餐比较：23家品牌起步价格梯度全解析",
+          "summary": "23家品牌起步月付覆盖8元至30元，其中8元起步4家、10元1家、15元5家、18元1家、20元及以上12家，低价选型需重点防倍率缩水。",
+          "url": "/airport-ranking/budget/",
+          "tag": "低价机场排行",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        },
+        {
+          "articleId": "art-new-05",
+          "title": "8元至10元入门便宜机场的真实使用边界：适合与不适合哪些场景",
+          "summary": "8-10元入门月付非常适合学生科研、轻量网页检索与低成本备用节点，但不宜对其抱有全天候全家4K无上限下载的不切实际幻想。",
+          "url": "/airport-recommendation/budget-airport-boundaries/",
+          "tag": "8元机场能用吗",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "id": "section-05",
+      "order": 5,
+      "title": "IEPL与IPLC专线机场研究",
+      "description": "解析 IEPL 与 IPLC 国际跨境专线原理、封装层级、扩容成本与 23 家品牌线路分布。",
+      "targetKeyword": "IEPL与IPLC专线",
+      "sectionUrl": "/airport-network/",
+      "items": [
+        {
+          "articleId": "art-09-01",
+          "title": "IEPL是什么？国际以太网专线在机场架构中的原理与优势",
+          "summary": "IEPL是基于二层以太网的国际专线，通过运营商专网绕开公网国际出口拥塞，在晚高峰具备更高的稳定性上限。",
+          "url": "/airport-network/iepl-guide/",
+          "tag": "IEPL机场",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        },
+        {
+          "articleId": "art-09-02",
+          "title": "IPLC是什么？国际私有租用线路在机场服务中的应用与局限",
+          "summary": "IPLC是传统点对点国际私有租用电路，独立于公网路由且稳定性极高，但带宽扩容成本与起步门槛通常高于普通线路。",
+          "url": "/airport-network/iplc-guide/",
+          "tag": "IPLC机场",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        },
+        {
+          "articleId": "art-09-03",
+          "title": "IEPL和IPLC有什么区别？封装层级、扩容成本与选型建议",
+          "summary": "IPLC偏向传统物理电路专线，IEPL基于二层以太网更易灵活扩容；对机场终端用户而言，两者在晚高峰抗拥塞上定位相近。",
+          "url": "/airport-network/iepl-vs-iplc/",
+          "tag": "IEPL和IPLC区别",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        },
+        {
+          "articleId": "art-03-02",
+          "title": "专线机场排行榜与比较方法：IEPL、内网专线与IPLC品牌梳理",
+          "summary": "全库23家品牌中，22家已披露IEPL、内网专线或IPLC专线架构（1家待核实），选购时需结合起步价梯度与入口冗余对比。",
+          "url": "/airport-ranking/dedicated/",
+          "tag": "专线机场排行",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "id": "section-06",
+      "order": 6,
+      "title": "稳定性与晚高峰使用分析",
+      "description": "分析 20:00–23:00 晚高峰国际出口拥塞规律、三网互联差异与连续稳定性验证方法。",
+      "targetKeyword": "机场稳定性",
+      "sectionUrl": "/airport-speed-test/peak-hour-stability-method/",
+      "items": [
+        {
+          "articleId": "art-12-02",
+          "title": "如何观察网络稳定性？晚高峰20:00-23:00连续验证方法",
+          "summary": "观察机场稳定性不能看白天，必须在晚高峰20:00至23:00连续观察三天以上，重点记录断流次数与高码率缓冲表现。",
+          "url": "/airport-speed-test/peak-hour-stability-method/",
+          "tag": "机场稳定性",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        },
+        {
+          "articleId": "art-12-03",
+          "title": "为什么不同时间测速结果不同？国际出口拥塞与三网QoS规律",
+          "summary": "机场速度随时间波动主要受三大周期因素影响：用户并发潮汐、国际公网出口拥塞及本地运营商夜间QoS策略。",
+          "url": "/airport-speed-test/why-speeds-vary-by-time/",
+          "tag": "机场晚高峰",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        },
+        {
+          "articleId": "art-new-06",
+          "title": "电信、联通、移动三网晚高峰跨境差异与机场入口地区选择建议",
+          "summary": "电信、联通、移动在晚高峰的国际与省际互联策略差异明显；选机场节点时，优先匹配与自己所在城市和宽带距离最近、不跨网绕路的国内入口。",
+          "url": "/airport-speed-test/isp-routing-differences/",
+          "tag": "三网机场推荐",
+          "status": "待人工审核",
+          "readingTime": "6 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "id": "section-07",
+      "order": 7,
+      "title": "新手机场选择与入门指南",
+      "description": "帮助零基础新手理解机场订阅概念、完成购前本地核查并顺利度过第一天配置。",
+      "targetKeyword": "新手机场推荐",
+      "sectionUrl": "/airport-recommendation/beginner-first-day-checklist/",
+      "items": [
+        {
+          "articleId": "art-01-02",
+          "title": "新手机场第一天需要注意什么？从订阅导入到安全防护清单",
+          "summary": "新手购入机场后的第一天，应完成正版客户端核验、系统时间校准、Rule分流切换与订阅安全备份四项关键动作。",
+          "url": "/airport-recommendation/beginner-first-day-checklist/",
+          "tag": "机场选购指南",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        },
+        {
+          "articleId": "art-new-07",
+          "title": "第一次买机场完全不懂术语怎么办？5分钟新手极简入门教程",
+          "summary": "新手不需要背诵复杂网络名词，只需弄懂「购买机场拿到订阅链接 → 安装正版开源客户端 → 粘贴订阅并开启Rule分流」三步即可上手。",
+          "url": "/airport-recommendation/beginner-glossary-5min/",
+          "tag": "新手机场入门",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        },
+        {
+          "articleId": "art-new-08",
+          "title": "新手下单机场前必做的3项本地网络与设备核查",
+          "summary": "下单前先花两分钟确认客户端已就位、系统时间误差在数秒内、旧代理软件或浏览器插件已清理，能避免90%的「刚买就连不上」误会。",
+          "url": "/airport-recommendation/beginner-precheck/",
+          "tag": "新手买机场准备",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "id": "section-08",
+      "order": 8,
+      "title": "月付机场与长期套餐对比",
+      "description": "对比单月试水风控、年付沉没隐患与优惠券折后真实现金流支出。",
+      "targetKeyword": "月付机场推荐",
+      "sectionUrl": "/airport-pricing/",
+      "items": [
+        {
+          "articleId": "art-04-02",
+          "title": "机场月付和年付哪个更合适？折扣收益与资金风险权衡指南",
+          "summary": "新用户应无条件优先月付完成1-2个月晚高峰验证；仅在对品牌长期稳定性充分信任且风险可控时，才考虑季付或年付。",
+          "url": "/airport-pricing/monthly-vs-annual/",
+          "tag": "机场月付",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        },
+        {
+          "articleId": "art-07-01",
+          "title": "机场月付套餐成本分析：8元至30元档位如何匹配日常需求",
+          "summary": "月付套餐是控制风险的最佳周期，用户应根据轻度检索、日常办公或高频影音需求选择对应的月付价格带。",
+          "url": "/airport-pricing/monthly/",
+          "tag": "机场月付",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        },
+        {
+          "articleId": "art-07-02",
+          "title": "机场年付套餐风险分析：低价促销背后的四大隐患与核查原则",
+          "summary": "年付套餐虽然名义月均价更低，但锁定了长达12个月的资金风险；购买前必须核查运营透明度、退款条款并避免盲目跟风大促。",
+          "url": "/airport-pricing/annual/",
+          "tag": "机场年付",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        },
+        {
+          "articleId": "art-08-03",
+          "title": "如何比较优惠前后的实际价格？避免被促销锚点误导的算账指南",
+          "summary": "比较优惠前后价格时，应剥离虚假原价锚点，直接用「折后真实月付金额」与「无优惠码品牌的同档位标价」做横向对照。",
+          "url": "/airport-pricing/compare-before-after-discount/",
+          "tag": "机场折扣",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "id": "section-09",
+      "order": 9,
+      "title": "大流量机场选择指南",
+      "description": "面向 4K 影音、模型下载与多端共享家庭的高流量套餐选型、按量包与倍率管理。",
+      "targetKeyword": "大流量机场推荐",
+      "sectionUrl": "/airport-pricing/high-bandwidth-guide/",
+      "items": [
+        {
+          "articleId": "art-07-03",
+          "title": "机场流量套餐如何比较？从轻量包月、大流量到不限时按量全解析",
+          "summary": "比较机场流量套餐应先匹配自身月均流量消耗，区分清零重置包月与不限时按量包，并警惕不限流量背后的FUP限速条款。",
+          "url": "/airport-pricing/plans-comparison/",
+          "tag": "机场流量套餐",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        },
+        {
+          "articleId": "art-16-01",
+          "title": "流量倍率是什么意思？0.5x、1x、2x、5x扣费规则与算例全解",
+          "summary": "流量倍率是指实际传输1GB数据时面板扣除的流量倍数；2x节点看10GB视频会扣除20GB额度，选型时必须看清倍率标签。",
+          "url": "/airport-knowledge/traffic-multiplier/",
+          "tag": "流量倍率",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        },
+        {
+          "articleId": "art-new-09",
+          "title": "500GB至1TB大流量机场适合哪些用户？大流量与不限时流量包对比",
+          "summary": "只有每晚观看4K流媒体、频繁拉取海外大型镜像或家庭多设备共享时才需要500GB+大流量套餐；低频用户选大流量往往造成月度配额闲置浪费。",
+          "url": "/airport-pricing/high-bandwidth-guide/",
+          "tag": "大流量机场推荐",
+          "status": "待人工审核",
+          "readingTime": "6 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "id": "section-10",
+      "order": 10,
+      "title": "ChatGPT与Claude专用网络环境",
+      "description": "聚焦 AI 对话工具与编程 CLI 对落地地区合规、IP 纯净度及防降智隔离的真实要求。",
+      "targetKeyword": "ChatGPT机场推荐",
+      "sectionUrl": "/ai-network/",
+      "items": [
+        {
+          "articleId": "art-new-10",
+          "title": "ChatGPT与Claude对机场节点的真实要求：IP纯净度、地区限制与稳定性",
+          "summary": "使用ChatGPT与Claude不需要超高下载带宽，但对落地IP地区合规性（避开香港等受限地区）、IP并发纯净度与长连接稳定性要求极高。",
+          "url": "/ai-network/chatgpt-claude-node-requirements/",
+          "tag": "ChatGPT机场推荐",
+          "status": "待人工审核",
+          "readingTime": "6 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        },
+        {
+          "articleId": "art-new-11",
+          "title": "为什么用ChatGPT频繁弹验证或降智？共享IP风控原理与切换策略",
+          "summary": "频繁弹人机验证或遭遇模型降智，通常是因为当前出口IP被数百名机场用户高频并发请求导致IP声誉下降；切换低并发冷门地区或干净落地即可缓解。",
+          "url": "/ai-network/avoid-ai-ip-ban-and-captcha/",
+          "tag": "ChatGPT降智怎么解决",
+          "status": "待人工审核",
+          "readingTime": "6 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        },
+        {
+          "articleId": "art-new-12",
+          "title": "AI编程工具与CLI终端（Cursor/Claude Code/Copilot）代理环境配置指南",
+          "summary": "浏览器能上AI不代表命令行CLI也能连通；开发工具走通AI需要正确开启TUN虚拟网卡模式或为终端注入HTTP/HTTPS代理环境变量，并锁定非香港节点。",
+          "url": "/ai-network/ai-coding-cli-proxy-setup/",
+          "tag": "AI编程代理配置",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "id": "section-11",
+      "order": 11,
+      "title": "Netflix与流媒体使用场景",
+      "description": "拆解原生 IP 与 DNS 解锁差异、4K 观影单线程带宽测算及 Apple TV 大屏接入方案。",
+      "targetKeyword": "流媒体解锁机场",
+      "sectionUrl": "/streaming-guide/",
+      "items": [
+        {
+          "articleId": "art-new-13",
+          "title": "Netflix、Disney+与YouTube流媒体解锁原理：原生IP与DNS解锁对比",
+          "summary": "能否解锁Netflix非自制剧与Disney+，不取决于网速快慢，而取决于落地出口是否具备当地原生IP或服务商部署了合规的DNS二次转发解锁。",
+          "url": "/streaming-guide/netflix-disney-unlock-basics/",
+          "tag": "流媒体解锁机场",
+          "status": "待人工审核",
+          "readingTime": "6 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        },
+        {
+          "articleId": "art-new-14",
+          "title": "看4K流媒体需要多大带宽和多少月流量？倍率与画质流量消耗测算",
+          "summary": "流畅播放4K流媒体要求节点晚高峰「单线程吞吐」稳在25-40Mbps以上，每小时消耗约7-15GB真实流量，因此必须避开高倍率节点。",
+          "url": "/streaming-guide/4k-streaming-bandwidth-and-multiplier/",
+          "tag": "4K视频机场流量",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        },
+        {
+          "articleId": "art-new-15",
+          "title": "Apple TV与智能电视如何接入机场？客厅大屏流媒体分流方案对比",
+          "summary": "客厅电视看4K流媒体有两种最省心的接入方式：在Apple TV直接安装sing-box等tvOS原生客户端，或在主路由/旁路由配置统一透明代理网关。",
+          "url": "/streaming-guide/apple-tv-smart-tv-proxy-setup/",
+          "tag": "Apple TV机场配置",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "id": "section-12",
+      "order": 12,
+      "title": "跨境电商与海外业务网络",
+      "description": "界定共享机场与店铺防关联独享 IP 边界，覆盖海外 SaaS 视频会议与创作者上传需求。",
+      "targetKeyword": "跨境电商网络环境",
+      "sectionUrl": "/business-network/",
+      "items": [
+        {
+          "articleId": "art-new-16",
+          "title": "跨境电商多账号运营为什么不能直接共用普通机场节点？IP隔离边界解析",
+          "summary": "普通共享机场适合查行业资料、比价与常规海外访问，但绝不能用来直接登录多店铺跨境电商卖家后台——共享IP极易触发账号关联封店风险。",
+          "url": "/business-network/cross-border-ecommerce-ip-isolation/",
+          "tag": "跨境电商网络环境",
+          "status": "待人工审核",
+          "readingTime": "6 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        },
+        {
+          "articleId": "art-new-17",
+          "title": "海外远程办公与SaaS团队协作（Slack/Notion/Zoom）低丢包网络选型",
+          "summary": "远程办公与视频会议最怕的不是带宽不够，而是晚高峰丢包抖动；选型应把0%丢包专线（IEPL/IPLC）与双通道热备放在第一位。",
+          "url": "/business-network/overseas-team-saas-stability/",
+          "tag": "海外办公机场推荐",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        },
+        {
+          "articleId": "art-new-18",
+          "title": "TikTok与YouTube海外创作者上传与日常管理对网络线路的核心要求",
+          "summary": "YouTube创作者重点考察持续上行带宽与大流量额度；TikTok创作者则对落地IP地区一致性与低风控住宅/原生属性更为敏感。",
+          "url": "/business-network/tiktok-youtube-creator-network-guide/",
+          "tag": "TikTok网络环境",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "id": "section-13",
+      "order": 13,
+      "title": "Clash客户端机场使用指南",
+      "description": "覆盖 Clash Verge Rev 与 Mihomo 内核的订阅导入、Rule 规则覆写与 TUN 模式。",
+      "targetKeyword": "Clash教程",
+      "sectionUrl": "/airport-tutorials/clash-verge-subscription/",
+      "items": [
+        {
+          "articleId": "art-13-01",
+          "title": "Clash Verge Rev基础操作：从安装、导入订阅到系统代理开启",
+          "summary": "Clash Verge Rev基于开源Mihomo内核，支持VLESS与现代分流规则；新手只需粘贴订阅、切至Rule模式并开启系统代理即可使用。",
+          "url": "/airport-tutorials/clash-verge-subscription/",
+          "tag": "Clash Verge Rev",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        },
+        {
+          "articleId": "art-13-02",
+          "title": "Mihomo客户端入门：现代Clash.Meta内核特性与Mihomo Party指南",
+          "summary": "Mihomo内核原生支持VLESS Reality、Hysteria 2、Sniffer域名嗅探与现代Rule-Set规则集，是2027年桌面与软路由的核心底座。",
+          "url": "/airport-tutorials/mihomo/",
+          "tag": "Mihomo",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        },
+        {
+          "articleId": "art-new-19",
+          "title": "Clash规则分流（Rule）与系统代理vs TUN模式深度教程",
+          "summary": "Rule规则分流让国内直连与海外代理互不干扰；日常浏览器用「系统代理」最轻量，终端开发或游戏联机再按需开启「TUN模式」。",
+          "url": "/airport-tutorials/clash-rule-and-tun-guide/",
+          "tag": "Clash规则分流教程",
+          "status": "待人工审核",
+          "readingTime": "6 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "id": "section-14",
+      "order": 14,
+      "title": "Shadowrocket机场使用指南",
+      "description": "专注 iOS 小火箭（Shadowrocket）外区账号防锁机规范、订阅导入与配置分流设置。",
+      "targetKeyword": "Shadowrocket教程",
+      "sectionUrl": "/airport-tutorials/shadowrocket-add-subscription/",
+      "items": [
+        {
+          "articleId": "art-new-20",
+          "title": "Shadowrocket（小火箭）怎么添加机场订阅？扫码与URL导入完整步骤",
+          "summary": "iOS小火箭添加订阅共有三种快捷方式：面板一键唤醒导入、复制订阅URL手动粘贴、电脑扫码导入；导入后务必切至「配置」路由模式。",
+          "url": "/airport-tutorials/shadowrocket-add-subscription/",
+          "tag": "Shadowrocket教程",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        },
+        {
+          "articleId": "art-new-21",
+          "title": "Shadowrocket全局路由「配置」分流与节点测速设置详解",
+          "summary": "小火箭首页「全局路由」切记设为「配置」而非「代理」或「直连」，并在设置中把延迟测试方法改为「CONNECT / HTTP URL-Test」以获取真实可用性。",
+          "url": "/airport-tutorials/shadowrocket-routing-rules/",
+          "tag": "Shadowrocket分流设置",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        },
+        {
+          "articleId": "art-new-22",
+          "title": "iOS获取Shadowrocket必读安全须知：外区Apple ID防锁机规范",
+          "summary": "绝对不要在手机「系统设置-iCloud」里登录任何他人或机场赠送的共享Apple ID！只应在「App Store右上角头像」临时登录并在下载完成后立刻退出。",
+          "url": "/airport-tutorials/shadowrocket-apple-id-safety/",
+          "tag": "小火箭正版下载",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "id": "section-15",
+      "order": 15,
+      "title": "Windows与Android客户端配置",
+      "description": "覆盖 Windows v2rayN、Android Clash Meta / v2rayNG 及全平台 sing-box 配置与保活。",
+      "targetKeyword": "Android机场客户端",
+      "sectionUrl": "/airport-tutorials/",
+      "items": [
+        {
+          "articleId": "art-14-01",
+          "title": "Windows网络代理基础配置：v2rayN与系统代理设置完整指南",
+          "summary": "Windows端除Clash Verge Rev外，v2rayN同样是经典轻量选择；配置关键在于选对Xray/Mihomo内核与「绕过大陆」路由规则。",
+          "url": "/airport-tutorials/v2rayn-subscription-setup/",
+          "tag": "Windows代理配置",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        },
+        {
+          "articleId": "art-14-03",
+          "title": "手机网络配置常见问题：iOS Shadowrocket与Android客户端避坑清单",
+          "summary": "移动端配置需重点关注外区正版客户端获取、开启「配置（Rule）」分流模式、关闭省电后台杀进程及防订阅超时技巧。",
+          "url": "/airport-tutorials/mobile-network-faq/",
+          "tag": "iOS客户端教程",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        },
+        {
+          "articleId": "art-13-03",
+          "title": "sing-box基础配置说明：全平台通用新一代代理核心入门",
+          "summary": "sing-box是一款支持全平台的现代通用代理核心，采用JSON配置格式，能原生运行VLESS、Hysteria 2与最新分流规则集。",
+          "url": "/airport-tutorials/sing-box/",
+          "tag": "sing-box",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        },
+        {
+          "articleId": "art-new-23",
+          "title": "Android客户端实操对比：Clash Meta for Android与v2rayNG配置步骤",
+          "summary": "安卓端推荐开源的Clash Meta for Android或v2rayNG；配置完订阅后，最关键的一步是在系统电池设置里关闭省电限制，防止锁屏断网。",
+          "url": "/airport-tutorials/android-clients-setup/",
+          "tag": "Android机场客户端",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "id": "section-16",
+      "order": 16,
+      "title": "机场线路类型与技术原理",
+      "description": "系统科普加密代理工作流、国内入口与海外落地分工、BGP 中转与原生 IP 技术概念。",
+      "targetKeyword": "机场线路",
+      "sectionUrl": "/airport-knowledge/",
+      "items": [
+        {
+          "articleId": "art-15-01",
+          "title": "代理网络基础知识：从客户端分流到加密隧道的完整工作流",
+          "summary": "现代机场代理并非简单的流量中继，而是由本地规则分流、防污染DNS解析、加密传输协议与跨境专线转发四层协同完成的。",
+          "url": "/airport-knowledge/proxy-principles/",
+          "tag": "代理技术",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        },
+        {
+          "articleId": "art-15-02",
+          "title": "网络节点的基本概念：入口服务器、落地服务器与地区标识解析",
+          "summary": "一个完整的专线或中转机场节点由「国内入口」与「海外落地」两段组成：入口决定你的宽带延迟，落地决定目标网站看到的IP地区。",
+          "url": "/airport-network/entry-vs-exit-ip/",
+          "tag": "节点原理",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        },
+        {
+          "articleId": "art-16-02",
+          "title": "中转与直连有什么区别？公网直连、BGP中转与专线架构对比",
+          "summary": "直连由本地宽带直接连向海外VPS，晚高峰极易拥塞；中转则通过国内优化服务器接力转发，大幅改善三网跨境路由质量。",
+          "url": "/airport-network/transit-vs-direct/",
+          "tag": "中转",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        },
+        {
+          "articleId": "art-16-03",
+          "title": "原生IP是什么意思？家宽IP、原生IP与广播IP的区别及检测思路",
+          "summary": "原生IP是指注册归属地与机房物理位置完全一致的本地IP；相比广播IP，原生IP与家宽IP在流媒体解锁和降低风控验证码上优势明显。",
+          "url": "/airport-network/native-ip/",
+          "tag": "原生IP",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "id": "section-17",
+      "order": 17,
+      "title": "节点速度、延迟与丢包知识",
+      "description": "建立单线程科学测速规范，解读 URL-Test 真连接延迟与 0% 丢包率的核心意义。",
+      "targetKeyword": "机场测速",
+      "sectionUrl": "/airport-speed-test/",
+      "items": [
+        {
+          "articleId": "art-11-01",
+          "title": "如何进行规范的网络测速？避免空载跑分误导的科学测速流程",
+          "summary": "规范测速必须在晚高峰与非高峰分开采样，优先观察单线程吞吐与真连接延迟，并完整记录本地宽带与测试时间。",
+          "url": "/airport-speed-test/standard-speed-test-method/",
+          "tag": "机场测速方法",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        },
+        {
+          "articleId": "art-11-02",
+          "title": "机场测速数据怎么看？真连接延迟、ICMP Ping与吞吐指标解读",
+          "summary": "读懂测速数据必须区分ICMP Ping、TCPing与URL-Test真连接延迟，同时结合单线程吞吐和抖动率综合判断。",
+          "url": "/airport-speed-test/icmp-vs-url-test/",
+          "tag": "机场延迟",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        },
+        {
+          "articleId": "art-11-03",
+          "title": "如何记录测速环境？建立可复现、可对比的个人测速档案",
+          "summary": "完整的测速记录必须包含时间、地区、宽带类型、客户端内核与测试方法，只有统一环境变量才能进行有意义的跨月对比。",
+          "url": "/airport-speed-test/how-to-record-test-environment/",
+          "tag": "机场测速",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        },
+        {
+          "articleId": "art-12-01",
+          "title": "延迟和丢包率有什么区别？为什么0%丢包比低延迟更重要",
+          "summary": "低延迟仅代表信号跑得快，而0%或极低丢包率才决定了连接稳不稳；高丢包会触发TCP重传退避，导致实际速度骤降。",
+          "url": "/airport-speed-test/latency-vs-packet-loss/",
+          "tag": "机场丢包率",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "id": "section-18",
+      "order": 18,
+      "title": "机场连接失败与故障排查",
+      "description": "集中解决订阅更新 Failed to fetch、节点全部 Timeout 与关闭代理后浏览器断网修复。",
+      "targetKeyword": "机场订阅更新失败",
+      "sectionUrl": "/airport-tutorials/node-timeout-system-time-fix/",
+      "items": [
+        {
+          "articleId": "art-new-24",
+          "title": "机场订阅更新失败（Failed to fetch / 超时）原因与五步解决办法",
+          "summary": "更新订阅失败多半不是机场跑路，而是主订阅域名被本地DNS干扰、复制链接残缺或开启了代理环路冲突；按五步法即可迅速拉取成功。",
+          "url": "/airport-tutorials/subscription-update-failed-fix/",
+          "tag": "机场订阅更新失败",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        },
+        {
+          "articleId": "art-new-25",
+          "title": "节点全部Timeout超时怎么办？系统时间同步误差与内核过期排查",
+          "summary": "所有节点同时显示Timeout时，90%源于设备系统时间不准（超过30秒）、使用了早已停更的老旧Clash原版内核、或套餐已到期清零。",
+          "url": "/airport-tutorials/node-timeout-system-time-fix/",
+          "tag": "机场节点超时",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        },
+        {
+          "articleId": "art-new-26",
+          "title": "关闭代理软件后浏览器上不了网？本地端口残留与DNS恢复教程",
+          "summary": "关掉代理软件后国内网页也打不开，是因为Windows或macOS的系统代理开关未能自动清除（仍指向已关闭的127.0.0.1本地端口），手动关闭系统代理即可秒修。",
+          "url": "/airport-tutorials/proxy-port-conflict-and-dns-fix/",
+          "tag": "关闭Clash断网",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "id": "section-19",
+      "order": 19,
+      "title": "机场跑路风险与订阅安全",
+      "description": "建立购前条款六步核查、跑路前兆识别、透明边界评估与订阅防泄露安全防线。",
+      "targetKeyword": "机场跑路风险",
+      "sectionUrl": "/airport-risk-guide/",
+      "items": [
+        {
+          "articleId": "art-17-01",
+          "title": "购买前如何核实服务信息？2027年机场下单防踩坑六步核查法",
+          "summary": "下单前花三分钟核实月付支持、倍率标注、在线IP限制、退款条款与官方发布渠道，能避开绝大多数消费纠纷。",
+          "url": "/airport-risk-guide/pre-purchase-verification/",
+          "tag": "机场购买注意事项",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        },
+        {
+          "articleId": "art-17-02",
+          "title": "机场跑路前通常有哪些危险信号？年付预警与资金避险指南",
+          "summary": "遇到「莫名大额充值返现」「超低价年付狂欢」同时伴随「节点大面积长期失联与工单无人回复」，属于高危跑路预警信号。",
+          "url": "/airport-risk-guide/exit-scam-warning-signs/",
+          "tag": "机场跑路风险",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        },
+        {
+          "articleId": "art-17-03",
+          "title": "如何识别不透明的服务承诺？警惕虚假专线、无限流量与绝对化宣传",
+          "summary": "凡是宣称「全网唯一永不掉线」「百元终身无限流量」「全员独享千兆家宽」且没有任何边界说明的承诺，均属于高度不透明营销话术。",
+          "url": "/airport-risk-guide/spot-opaque-promises/",
+          "tag": "机场风险",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        },
+        {
+          "articleId": "art-18-01",
+          "title": "如何保护网络账户与使用隐私？代理环境下的安全边界与习惯",
+          "summary": "HTTPS加密下机场服务器无法看到你的银行密码与聊天正文，但仍可能看到访问域名(SNI)；做好账号隔离与订阅保密至关重要。",
+          "url": "/airport-risk-guide/account-privacy-protection/",
+          "tag": "账户安全",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "id": "section-20",
+      "order": 20,
+      "title": "23家机场品牌深度测评与横向对比",
+      "description": "汇总 23 家收录品牌横向参数对比、真实实测证据规范并直连各家独立资料型测评。",
+      "targetKeyword": "机场评测",
+      "sectionUrl": "/airport-reviews/",
+      "items": [
+        {
+          "articleId": "art-05-01",
+          "title": "23家机场品牌总览：商业展示位、价格区间与资料核实状态汇总",
+          "summary": "全面盘点23家已录入品牌的结构化资料，清晰区分已确认商业报价与尚待补充的独立实测项。",
+          "url": "/airport-reviews/brands-overview-23/",
+          "tag": "机场品牌评测",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        },
+        {
+          "articleId": "art-05-02",
+          "title": "23家品牌价格与线路对比：横向矩阵阅读与交叉筛选指南",
+          "summary": "利用价格梯度与线路标注构建二维交叉筛选矩阵，快速从23家收录品牌中锁定2至3家月付验证对象。",
+          "url": "/airport-reviews/comparison-23/",
+          "tag": "机场品牌对比",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        },
+        {
+          "articleId": "art-05-03",
+          "title": "机场品牌资料核实指南：如何辨别真实评测与营销水分",
+          "summary": "真正可信的机场评测必须公开测试环境与缺失项边界，绝不展示无来源跑分图或把推广排位包装成客观第一。",
+          "url": "/airport-reviews/how-to-spot-fake-reviews/",
+          "tag": "机场测评",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        },
+        {
+          "articleId": "art-06-02",
+          "title": "如何分析品牌公开资料？从报价、线路声明看懂机场定位",
+          "summary": "公开基础资料虽不能直接代替实测，但结合定价梯度与线路声明，可以准确判断品牌的定位区间与核查重点。",
+          "url": "/airport-reviews/how-to-analyze-public-brand-data/",
+          "tag": "其他品牌评测",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        },
+        {
+          "articleId": "art-06-03",
+          "title": "如何判断评测是否有真实依据？资料型评测与真实实测的识别标准",
+          "summary": "真实实测必须具备测试时间、地区、设备、网络、方法、结果与原始记录，缺一不可；否则应如实标为资料型评测。",
+          "url": "/airport-reviews/how-to-judge-review-evidence/",
+          "tag": "如何判断评测是否有真实依据？",
+          "status": "待人工审核",
+          "readingTime": "5 分钟",
+          "publishDate": "2026-12-10",
+          "updatedDate": "2026-12-10"
+        }
+      ]
+    }
+  ]
+}

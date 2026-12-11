@@ -1,0 +1,100 @@
+---
+export interface ServiceItem {
+  id: string;
+  name: string;
+  slug: string;
+  rank: number;
+  displayOrder: number;
+  isFeatured?: boolean;
+  referralUrl: string;
+  discountCode: string | null;
+  priceFrom: number;
+  billingPeriod: string;
+  lineTypes: string[];
+  protocols: string[];
+  sponsored: boolean;
+  source: string;
+  lastVerified: string;
+  reviewType: string;
+  reviewStatus: string;
+  testEvidence: string;
+  riskStatus: string;
+}
+
+interface Props {
+  service: ServiceItem;
+  summary: string;
+}
+
+const { service, summary } = Astro.props;
+const lineDisplay = service.lineTypes.length ? service.lineTypes.join(' / ') : '待核实';
+const protoDisplay = service.protocols.join(' / ');
+const couponDisplay = service.discountCode ?? '暂无提供';
+---
+
+<article
+  class:list={[
+    'flex h-full flex-col justify-between rounded-xl border bg-white p-4 shadow-sm transition-shadow hover:shadow-md',
+    service.isFeatured ? 'border-amber-400 ring-1 ring-amber-200' : 'border-slate-200'
+  ]}
+>
+  <div>
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="flex min-w-0 items-center gap-2">
+        <span class="inline-flex shrink-0 items-center rounded-md bg-slate-900 px-2 py-0.5 text-xs font-bold text-white whitespace-nowrap">
+          #{service.rank}
+        </span>
+        <h3 class="m-0 text-base font-bold text-slate-900 jcb-no-vertical-text whitespace-nowrap">
+          {service.name}
+        </h3>
+      </div>
+      <div class="flex flex-wrap gap-1.5">
+        {service.isFeatured && (
+          <span class="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800 whitespace-nowrap">
+            主推品牌
+          </span>
+        )}
+        <span class="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600 whitespace-nowrap">
+          {service.reviewType}
+        </span>
+      </div>
+    </div>
+
+    <p class="mt-2.5 text-xs leading-relaxed text-slate-600">
+      {summary}
+    </p>
+
+    <dl class="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 border-t border-slate-100 pt-3 text-xs">
+      <dt class="text-slate-500 whitespace-nowrap">起步价格</dt>
+      <dd class="m-0 font-semibold text-slate-900">¥{service.priceFrom} / {service.billingPeriod}</dd>
+
+      <dt class="text-slate-500 whitespace-nowrap">线路资料</dt>
+      <dd class="m-0 text-slate-700">{lineDisplay}</dd>
+
+      <dt class="text-slate-500 whitespace-nowrap">支持协议</dt>
+      <dd class="m-0 text-slate-700">{protoDisplay}</dd>
+
+      <dt class="text-slate-500 whitespace-nowrap">优惠码</dt>
+      <dd class="m-0">
+        <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] text-slate-800">{couponDisplay}</code>
+      </dd>
+
+      <dt class="text-slate-500 whitespace-nowrap">最后核实</dt>
+      <dd class="m-0 text-slate-500">{service.lastVerified}</dd>
+    </dl>
+  </div>
+
+  <div class="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3">
+    <a href={`/airport-reviews/${service.slug}/`} class="jcb-btn-outline flex-1 text-center">
+      查看测评
+    </a>
+    <a
+      href={`/go.html?id=${service.slug}`}
+      target="_blank"
+      rel="nofollow sponsored noopener noreferrer"
+      class="jcb-btn-primary flex-1 text-center"
+    >
+      推广入口
+    </a>
+  </div>
+</article>

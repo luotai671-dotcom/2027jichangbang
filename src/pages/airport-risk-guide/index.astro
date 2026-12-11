@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RiskGuidePortalNav from '../../components/navigation/RiskGuidePortalNav.astro';
+---
+
+<BaseLayout
+  title="机场避坑指南与科学上网安全知识库 — 2027机场榜"
+  description="从机场选购、套餐识别、线路判断到隐私保护与网络故障排查，建立完整的科学上网决策与风险识别指南，含选购自查清单、成本算式与20个常见避坑问题入口。"
+  type="website"
+  updatedAt="2026-12-10"
+  isCollectionPage={true}
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '避坑指南', url: '/airport-risk-guide/' }
+  ]}
+>
+  <RiskGuidePortalNav />
+</BaseLayout>

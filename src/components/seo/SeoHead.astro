@@ -1,0 +1,107 @@
+---
+export interface BreadcrumbItem {
+  name: string;
+  url?: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  pathname: string;
+  type?: 'website' | 'article';
+  updatedAt?: string;
+  breadcrumbs?: BreadcrumbItem[];
+  isCollectionPage?: boolean;
+}
+
+const {
+  title,
+  description,
+  pathname,
+  type = 'article',
+  updatedAt = '2026-12-10',
+  breadcrumbs = [{ name: '首页', url: '/' }],
+  isCollectionPage = false
+} = Astro.props;
+
+const siteUrl = import.meta.env.SITE_URL?.trim().replace(/\/+$/, '') || process.env.SITE_URL?.trim().replace(/\/+$/, '') || '';
+const hasDomain = Boolean(siteUrl);
+const canonicalUrl = hasDomain ? `${siteUrl}${pathname}` : undefined;
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: '2027机场榜',
+  ...(hasDomain ? { url: siteUrl } : {})
+};
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: '2027机场榜',
+  inLanguage: 'zh-CN',
+  ...(hasDomain ? { url: siteUrl } : {})
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: breadcrumbs.map((b, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: b.name,
+    ...(hasDomain && b.url ? { item: `${siteUrl}${b.url}` } : {})
+  }))
+};
+
+const collectionSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: title,
+  description,
+  inLanguage: 'zh-CN',
+  dateModified: updatedAt,
+  ...(canonicalUrl ? { url: canonicalUrl } : {})
+};
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  inLanguage: 'zh-CN',
+  dateModified: updatedAt,
+  author: {
+    '@type': 'Organization',
+    name: '2027机场榜编辑部'
+  },
+  ...(canonicalUrl ? { mainEntityOfPage: canonicalUrl } : {})
+};
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="icon" type="image/svg+xml" href="/logo.svg" />
+<meta name="theme-color" content="#0F172A" />
+
+{hasDomain && canonicalUrl ? (
+  <link rel="canonical" href={canonicalUrl} />
+) : (
+  <meta name="robots" content="noindex, nofollow" />
+)}
+
+<meta property="og:type" content={type} />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:site_name" content="2027机场榜" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+{hasDomain && canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+{type === 'article' && <meta property="article:modified_time" content={updatedAt} />}
+
+<script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
+<script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
+<script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+{isCollectionPage && <script type="application/ld+json" set:html={JSON.stringify(collectionSchema)} />}
+{type === 'article' && <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />}

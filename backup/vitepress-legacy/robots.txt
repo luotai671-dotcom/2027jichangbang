@@ -1,0 +1,3 @@
+# Preview environment: crawling disabled until SITE_URL is configured
+User-agent: *
+Disallow: /

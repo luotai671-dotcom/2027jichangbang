@@ -1,0 +1,19 @@
+---
+import CategoryLayout from '../../layouts/CategoryLayout.astro';
+import HomeSectionBlock, { type HomepageSection } from '../../components/homepage/HomeSectionBlock.astro';
+import sectionsData from '../../data/homepage-sections.json';
+
+const sections = (sectionsData.sections as HomepageSection[]).filter((s) => s.order === 19 || s.order === 20);
+---
+
+<CategoryLayout
+  title="VPN推荐与对比 — 传统VPN与机场节点深度差异"
+  keyword="VPN推荐"
+  description="客观比较传统商业VPN与机场代理在价格、分流灵活性、协议抗封锁与多端续航上的区别。"
+  summary="帮助用户在传统商业VPN与基于Clash/sing-box生态的机场服务之间做出理性判断。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: 'VPN指南' }]}
+>
+  <div class="space-y-6">
+    {sections.map((section) => <HomeSectionBlock section={section} />)}
+  </div>
+</CategoryLayout>

@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="关于本站 — 2027机场榜独立机场推荐与资料评测门户"
+  description="了解2027机场榜的项目定位、资料型评测与实测分离准则、23家机场品牌档案维护机制及内容编辑规范。"
+  type="website"
+  updatedAt="2026-12-10"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '关于本站', url: '/about/' }
+  ]}
+>
+  <article class="mx-auto max-w-4xl rounded-2xl border border-slate-200 bg-white p-6 md:p-8 shadow-xs space-y-5">
+    <header class="border-b border-slate-200 pb-4">
+      <h1 class="text-2xl md:text-3xl font-extrabold text-slate-900">关于 2027机场榜</h1>
+      <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+        2027机场榜是一个独立原创的中文机场信息门户，专注「机场推荐」选型标准、23 家品牌资料型评测、线路架构科普、套餐价格比较、主流客户端实操教程及购前避坑指南。
+      </p>
+    </header>
+
+    <section class="space-y-2 text-sm text-slate-700 leading-relaxed">
+      <h2 class="text-lg font-bold text-slate-900">一、资料核验与评测分离原则</h2>
+      <p>
+        本站收录的 23 家机场品牌均建立独立档案与资料型评测，严格围绕各服务商公开披露的起步价格、线路类型（IEPL/IPLC/内网专线）、支持协议（VLESS）及优惠码进行分析。在取得统一时间、运营商与测试设备下的可复现真实实测记录之前，本站绝不编造下载速度、延迟毫秒数、丢包率或虚假用户评分。
+      </p>
+    </section>
+
+    <section class="space-y-2 text-sm text-slate-700 leading-relaxed">
+      <h2 class="text-lg font-bold text-slate-900">二、商业展示透明披露</h2>
+      <p>
+        首页及排行榜展示顺序（#1 至 #23）属于网站商业展示安排，不代表客观实测性能排名。所有商业合作与推广链接均在页面明显位置标明商业披露，并严格保留原始注册参数。
+      </p>
+    </section>
+
+    <section class="pt-3 border-t border-slate-200 flex flex-wrap gap-3 text-xs font-semibold">
+      <a href="/airport-recommendation/" class="text-cyan-700 hover:underline no-underline">→ 机场推荐核心指南</a>
+      <a href="/airport-reviews/" class="text-cyan-700 hover:underline no-underline">→ 23家品牌档案中心</a>
+      <a href="/disclaimer/" class="text-cyan-700 hover:underline no-underline">→ 查看免责声明</a>
+    </section>
+  </article>
+</BaseLayout>

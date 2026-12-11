@@ -1,0 +1,104 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import servicesData from '../../data/services.json';
+import summariesData from '../../data/brand-summaries.json';
+import type { ServiceItem } from '../../components/brand/BrandCard.astro';
+
+export async function getStaticPaths() {
+  const reviewEntries = await getCollection('reviews');
+  const reviewMap = new Map<string, CollectionEntry<'reviews'>>();
+  for (const r of reviewEntries) {
+    const slug = r.id.replace(/\.mdx?$/, '');
+    reviewMap.set(slug, r);
+  }
+
+  return (servicesData.services as ServiceItem[]).map((service) => ({
+    params: { slug: service.slug },
+    props: {
+      service,
+      reviewEntry: reviewMap.get(service.slug) ?? null
+    }
+  }));
+}
+
+interface Props {
+  service: ServiceItem;
+  reviewEntry: CollectionEntry<'reviews'> | null;
+}
+
+const { service, reviewEntry } = Astro.props;
+const summaries = summariesData.summaries as Record<string, string>;
+const summary = summaries[service.slug] ?? '资料型评测档案。';
+const lineText = service.lineTypes.length ? service.lineTypes.join(' / ') : '待核实';
+const couponText = service.discountCode ?? '暂无提供';
+
+const rendered = reviewEntry ? await reviewEntry.render() : null;
+const Content = rendered?.Content;
+const toc = rendered
+  ? rendered.headings.filter((h) => h.depth === 2).map((h) => ({ id: h.slug, text: h.text }))
+  : [
+      { id: 'brand-profile', text: '一、已核实基础资料' },
+      { id: 'review-status', text: '二、资料型评测与待核实项' }
+    ];
+---
+
+<ArticleLayout
+  title={`${service.name}机场评测（${service.reviewType}） — 2027机场榜`}
+  description={`${service.name}机场2027年资料型评测：起步价¥${service.priceFrom}/${service.billingPeriod}，线路${lineText}，协议${service.protocols.join('/')}，优惠码${couponText}。`}
+  summary={summary}
+  updatedAt={service.lastVerified}
+  source={service.source}
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '机场评测', url: '/airport-reviews/' },
+    { name: service.name }
+  ]}
+  toc={toc}
+  relatedTopics={[
+    { title: '23家机场横向对比', url: '/airport-reviews/comparison-23/' },
+    { title: '机场推荐核心枢纽', url: '/airport-recommendation/' },
+    { title: '2027机场排行榜', url: '/airport-ranking/' }
+  ]}
+  relatedArticles={[
+    { title: '闪电鼠机场评测（主推）', url: '/airport-reviews/shandianshu/' },
+    { title: '机场月付和年付哪个更合适？', url: '/airport-pricing/monthly-vs-annual/' },
+    { title: '如何判断评测是否有真实依据？', url: '/airport-reviews/how-to-judge-review-evidence/' }
+  ]}
+>
+  <div class="rounded-xl border border-cyan-200 bg-cyan-50/50 p-4 mb-6">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <strong class="text-base text-slate-900">{service.name}</strong>
+        <span class="ml-2 text-xs text-slate-600">
+          展示位 #{service.rank} · {service.reviewType}（{service.reviewStatus}）
+        </span>
+        <div class="mt-1.5 flex flex-wrap gap-2 text-xs text-slate-700">
+          <span class="rounded bg-white px-2 py-0.5 border border-slate-200">¥{service.priceFrom}/{service.billingPeriod}起</span>
+          <span class="rounded bg-white px-2 py-0.5 border border-slate-200">线路：{lineText}</span>
+          <span class="rounded bg-white px-2 py-0.5 border border-slate-200">协议：{service.protocols.join('/')}</span>
+          <span class="rounded bg-white px-2 py-0.5 border border-slate-200">优惠码：{couponText}</span>
+        </div>
+      </div>
+      <a
+        href={`/go.html?id=${service.slug}`}
+        target="_blank"
+        rel="nofollow sponsored noopener noreferrer"
+        class="jcb-btn-primary"
+      >
+        前往 {service.name} 官网
+      </a>
+    </div>
+    <p class="mt-2.5 mb-0 text-xs text-slate-500">
+      本站部分链接含商业推广，通过链接注册可能为本站带来佣金。商业展示顺序（第 {service.rank} 位）与客观资料核查严格分离。
+    </p>
+  </div>
+
+  {Content ? (
+    <div class="prose-article">
+      <Content />
+    </div>
+  ) : (
+    <p>评测内容加载中。</p>
+  )}
+</ArticleLayout>

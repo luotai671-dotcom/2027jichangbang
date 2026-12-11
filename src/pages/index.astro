@@ -1,0 +1,163 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PagefindBox from '../components/search/PagefindBox.astro';
+import BrandRankingSection from '../components/brand/BrandRankingSection.astro';
+import HomeSectionBlock, { type HomepageSection } from '../components/homepage/HomeSectionBlock.astro';
+import sectionsData from '../data/homepage-sections.json';
+import articlesData from '../data/articles.json';
+
+const sections = [...(sectionsData.sections as HomepageSection[])].sort((a, b) => a.order - b.order);
+const latestArticles = [...(articlesData.articles as Array<{ id: string; title: string; url: string; category: string; summary: string; updatedDate: string; readingTime?: string }>)]
+  .slice(-6)
+  .reverse();
+
+const quickAnchors = [
+  { label: '综合推荐 (01-02)', href: '#section-01' },
+  { label: '性价比与低价 (03-04)', href: '#section-03' },
+  { label: '专线与稳定性 (05-06)', href: '#section-05' },
+  { label: '新手与套餐 (07-09)', href: '#section-07' },
+  { label: 'AI / 流媒体 / 业务 (10-12)', href: '#section-10' },
+  { label: '客户端教程 (13-15)', href: '#section-13' },
+  { label: '原理与测速 (16-17)', href: '#section-16' },
+  { label: '排查与风控测评 (18-20)', href: '#section-18' }
+];
+
+const topicHubs = [
+  { title: '机场推荐枢纽', url: '/airport-recommendation/' },
+  { title: '2027排行榜', url: '/airport-ranking/' },
+  { title: '23家品牌测评', url: '/airport-reviews/' },
+  { title: '套餐价格对比', url: '/airport-pricing/' },
+  { title: 'IEPL/IPLC线路', url: '/airport-network/' },
+  { title: 'AI专用网络', url: '/ai-network/' },
+  { title: '流媒体解锁', url: '/streaming-guide/' },
+  { title: '跨境业务隔离', url: '/business-network/' },
+  { title: '测速与稳定性', url: '/airport-speed-test/' },
+  { title: '客户端教程', url: '/airport-tutorials/' },
+  { title: '技术知识百科', url: '/airport-knowledge/' },
+  { title: '避坑与风险', url: '/airport-risk-guide/' },
+  { title: 'VPN推荐对比', url: '/vpn-guide/' }
+];
+---
+
+<BaseLayout
+  title="2027机场榜 — 2027机场推荐排行榜与20大内容中心"
+  description="2027机场榜：独立原创中文机场推荐内容中心，提供23家品牌固定商业展示、23篇独立资料型评测、20大核心内容矩阵及全站Pagefind检索。"
+  type="website"
+>
+  {/* 1. 品牌介绍与核心关键词主视觉区域 */}
+  <section class="rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-900 via-slate-800 to-cyan-950 p-6 sm:p-8 text-white shadow-md">
+    <div class="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+      <div class="max-w-3xl">
+        <div class="flex items-center gap-3">
+          <img src="/logo.svg" alt="2027机场榜 Logo" width="44" height="44" class="h-11 w-11 rounded-xl" />
+          <span class="rounded-full bg-cyan-500/20 px-3 py-1 text-xs font-semibold text-cyan-200">
+            2027机场榜 · 机场推荐内容中心
+          </span>
+        </div>
+        <h1 class="mt-4 mb-2 text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
+          2027机场推荐排行榜与全站知识门户
+        </h1>
+        <p class="m-0 text-sm sm:text-base leading-relaxed text-slate-300">
+          围绕「<strong>机场推荐</strong>」核心需求，统一收录 23 家品牌起步价格、IEPL/IPLC 线路、VLESS 协议、优惠码与独立资料型评测入口，并构建 20 大机场推荐内容板块。严格区分商业展示顺序与客观实测成绩，拒绝编造测速与虚假评价。
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-3 shrink-0">
+        <a href="/airport-recommendation/" class="jcb-btn-primary">进入机场推荐指南</a>
+        <a href="/airport-reviews/shandianshu/" class="jcb-btn-outline">主推：闪电鼠评测</a>
+      </div>
+    </div>
+  </section>
+
+  {/* 2. 全站全文搜索框 */}
+  <section class="mt-6">
+    <PagefindBox />
+  </section>
+
+  {/* 3. 闪电鼠主推品牌区域 + 23家机场推荐排行榜 */}
+  <BrandRankingSection />
+
+  {/* 4 - 11. 20大核心内容矩阵板块（含快速锚点导航） */}
+  <section aria-label="20大内容专题板块" class="mt-12 space-y-6">
+    <div class="border-b border-slate-200 pb-4">
+      <h2 class="m-0 text-xl sm:text-2xl font-bold text-slate-900">20大「机场推荐」核心内容矩阵</h2>
+      <p class="mt-1 mb-3 text-xs sm:text-sm text-slate-600">
+        涵盖机场推荐综合指南、性价比与低价选购、IEPL/IPLC 专线、ChatGPT/Claude 与流媒体场景、Clash/Shadowrocket 教程、故障排查及 23 家品牌对比。
+      </p>
+      <div class="flex flex-wrap gap-2">
+        {quickAnchors.map((a) => (
+          <a
+            href={a.href}
+            class="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-700 no-underline hover:border-cyan-500 hover:text-cyan-700"
+          >
+            {a.label}
+          </a>
+        ))}
+      </div>
+    </div>
+
+    {sections.map((section) => (
+      <HomeSectionBlock section={section} />
+    ))}
+  </section>
+
+  {/* 12. 最新上线文章 */}
+  <section class="mt-12 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm">
+    <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
+      <h2 class="m-0 text-lg font-bold text-slate-900">最新上线专题文章</h2>
+      <span class="text-xs text-slate-500">已收录 {articlesData.total_articles} 篇原创正文</span>
+    </div>
+    <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {latestArticles.map((art) => (
+        <a
+          href={art.url}
+          class="group flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50/70 p-4 no-underline transition-colors hover:border-cyan-500 hover:bg-white"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 text-[11px]">
+              <span class="rounded bg-white px-2 py-0.5 font-semibold text-cyan-700 border border-slate-200">{art.category}</span>
+              <span class="text-slate-500">{art.readingTime ?? '5 分钟'}阅读</span>
+            </div>
+            <h3 class="mt-2 mb-1 text-sm font-bold text-slate-900 group-hover:text-cyan-700">{art.title}</h3>
+            <p class="m-0 text-xs text-slate-600 leading-relaxed">{art.summary}</p>
+          </div>
+          <span class="mt-3 text-xs font-semibold text-cyan-700">阅读全文 · {art.updatedDate} →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  {/* 13. 常见问题 FAQ */}
+  <section class="mt-8 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+    <h2 class="m-0 text-lg font-bold text-slate-900">常见问题 FAQ</h2>
+    <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+      <div class="rounded-xl bg-slate-50 p-4">
+        <h3 class="m-0 text-sm font-bold text-slate-900">1. 首页 1 至 23 名的顺序是按测速成绩排的吗？</h3>
+        <p class="mt-1.5 mb-0 text-xs leading-relaxed text-slate-600">
+          不是。首页第 1 至第 23 名的顺序属于固定商业展示顺序，与客观实测成绩严格分离。在取得可验证的实测记录前，所有品牌均标为「资料型评测」。
+        </p>
+      </div>
+      <div class="rounded-xl bg-slate-50 p-4">
+        <h3 class="m-0 text-sm font-bold text-slate-900">2. 为什么部分品牌线路或优惠码显示「待核实」或「暂无提供」？</h3>
+        <p class="mt-1.5 mb-0 text-xs leading-relaxed text-slate-600">
+          本站所有品牌数据统一读取自 src/data/services.json，缺失字段严格标记待核实或暂无提供，绝不擅自编造优惠码、节点数或测试结果。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {/* 14. 全站相关专题入口 */}
+  <section class="mt-8 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+    <h2 class="m-0 text-base font-bold text-slate-900">全站专题分类导航</h2>
+    <div class="mt-3 flex flex-wrap gap-2">
+      {topicHubs.map((h) => (
+        <a
+          href={h.url}
+          class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 no-underline hover:border-cyan-500 hover:bg-white hover:text-cyan-700"
+        >
+          {h.title}
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

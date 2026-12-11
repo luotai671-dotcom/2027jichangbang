@@ -1,0 +1,534 @@
+---
+import { ROUTE_CATEGORIES, ROUTE_RIGHT_SIDEBAR } from '../../data/route-navigation';
+---
+
+<div id="route-portal-top" class="space-y-4">
+  <!-- Breadcrumb -->
+  <nav aria-label="面包屑导航" class="text-xs text-slate-500 flex items-center gap-1.5 flex-wrap">
+    <a href="/" class="hover:text-cyan-700 no-underline">首页</a>
+    <span aria-hidden="true">/</span>
+    <span class="text-slate-700 font-medium">线路科普</span>
+  </nav>
+
+  <!-- Mobile: Horizontal scrollable primary category pills + collapsible directory toggle -->
+  <div class="lg:hidden space-y-3">
+    <div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar" aria-label="快速栏目导航">
+      {ROUTE_CATEGORIES.map((cat) => (
+        <a
+          href={`#${cat.id}`}
+          data-mobile-pill={cat.id}
+          class="shrink-0 inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 no-underline hover:border-cyan-500 hover:text-cyan-700 transition-colors"
+        >
+          <span class="text-cyan-700 font-semibold">{cat.code}</span>
+          <span>{cat.shortTitle}</span>
+        </a>
+      ))}
+    </div>
+
+    <div class="rounded-xl border border-slate-200 bg-white overflow-hidden">
+      <button
+        type="button"
+        id="mobile-dir-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-dir-panel"
+        class="w-full flex items-center justify-between px-4 py-3 text-sm font-semibold text-slate-900 bg-slate-50 cursor-pointer"
+      >
+        <span>展开完整线路知识目录（8大栏目 / 40个主题）</span>
+        <span id="mobile-dir-arrow" class="text-cyan-700 text-xs">展开 ▼</span>
+      </button>
+      <div id="mobile-dir-panel" class="hidden border-t border-slate-200 p-3 space-y-2">
+        {ROUTE_CATEGORIES.map((cat) => (
+          <details class="group rounded-lg border border-slate-200 bg-slate-50/70">
+            <summary class="flex items-center justify-between px-3 py-2 text-xs font-semibold text-slate-800 cursor-pointer list-none">
+              <span>{cat.code} {cat.title}</span>
+              <span class="text-slate-400 group-open:rotate-180 transition-transform">▾</span>
+            </summary>
+            <ul class="px-3 pb-2.5 pt-1 space-y-1.5 border-t border-slate-200/70">
+              {cat.subTopics.map((sub) => (
+                <li>
+                  <a href={sub.href} class="block text-xs text-slate-700 hover:text-cyan-700 no-underline py-0.5">
+                    · {sub.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <!-- Desktop 3-Column Knowledge Portal Grid (20% / 60% / 20%) -->
+  <div class="grid grid-cols-1 lg:grid-cols-[1fr_3fr_1fr] gap-5 items-start">
+    <!-- Left Column: Sticky Interactive Directory (~20%) -->
+    <aside
+      aria-label="线路科普知识目录"
+      class="hidden lg:block sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto rounded-2xl border border-slate-200 bg-white p-3.5 shadow-xs"
+    >
+      <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-slate-200">
+        <span class="text-xs font-bold tracking-wide text-slate-900">知识分类目录</span>
+        <button
+          type="button"
+          id="desktop-toggle-all"
+          class="text-[11px] font-medium text-cyan-700 hover:underline cursor-pointer bg-transparent border-0 p-0"
+        >
+          全部收起
+        </button>
+      </div>
+
+      <nav class="space-y-1.5" id="desktop-dir-nav">
+        {ROUTE_CATEGORIES.map((cat, idx) => (
+          <div class="rounded-xl border border-slate-200/80 bg-slate-50/70 overflow-hidden" data-dir-group={cat.id}>
+            <div class="flex items-center justify-between">
+              <a
+                href={`#${cat.id}`}
+                data-dir-link={cat.id}
+                class:list={[
+                  'flex-1 flex items-center gap-1.5 px-2.5 py-2 text-xs font-semibold no-underline transition-colors',
+                  idx === 0 ? 'text-cyan-700' : 'text-slate-800 hover:text-cyan-700'
+                ]}
+              >
+                <span class="text-[11px] font-bold text-cyan-700 shrink-0">{cat.code}</span>
+                <span class="truncate">{cat.title}</span>
+              </a>
+              <button
+                type="button"
+                aria-label={`展开或收起 ${cat.title}`}
+                aria-expanded="true"
+                data-dir-toggle={cat.id}
+                class="px-2 py-2 text-[11px] text-slate-500 hover:text-cyan-700 bg-transparent border-0 cursor-pointer shrink-0"
+              >
+                ▾
+              </button>
+            </div>
+            <ul
+              data-dir-list={cat.id}
+              class="px-2.5 pb-2 pt-1 space-y-1 border-t border-slate-200/60"
+            >
+              {cat.subTopics.map((sub) => (
+                <li>
+                  <a
+                    href={sub.href}
+                    class="block rounded px-1.5 py-1 text-[11px] leading-snug text-slate-600 hover:text-cyan-700 hover:bg-cyan-50/70 no-underline transition-colors"
+                  >
+                    {sub.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </nav>
+    </aside>
+
+    <!-- Middle Column: Main Navigation Index (~60%) -->
+    <section aria-label="线路技术分类索引" class="min-w-0 space-y-5">
+      <!-- Portal Header + Search -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-5 md:p-6 shadow-xs">
+        <div class="inline-flex items-center gap-2 rounded-full bg-cyan-50 border border-cyan-200 px-3 py-1 text-xs font-semibold text-cyan-800 mb-3">
+          <span>线路科普门户</span>
+          <span aria-hidden="true">·</span>
+          <span>8大栏目 / 40个知识专题</span>
+        </div>
+        <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight text-slate-900">
+          机场线路技术与网络知识导航
+        </h1>
+        <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+          系统整理机场线路架构、IEPL/IPLC专线、代理协议、网络性能、流量计费及跨境网络技术，帮助用户快速找到所需知识与技术教程。
+        </p>
+
+        <!-- Search Box -->
+        <div class="mt-4 pt-4 border-t border-slate-200/80">
+          <label for="route-portal-search" class="sr-only">搜索栏目名称、文章标题或技术关键词</label>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <div class="relative flex-1">
+              <input
+                id="route-portal-search"
+                type="search"
+                placeholder="搜索栏目、专题或关键词（如：IEPL、VLESS、晚高峰、流量倍率、Fake-IP、ChatGPT）"
+                class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-cyan-600 focus:outline-none"
+              />
+            </div>
+            <button
+              type="button"
+              id="route-search-clear"
+              class="hidden shrink-0 rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:border-cyan-600 hover:text-cyan-700 cursor-pointer"
+            >
+              清空筛选
+            </button>
+          </div>
+          <p id="route-search-status" class="mt-2 text-xs text-slate-500">
+            共收录 8 个一级技术栏目、40 个二级专题入口与精选深度文章。
+          </p>
+        </div>
+      </div>
+
+      <!-- Empty search state -->
+      <div
+        id="route-search-empty"
+        class="hidden rounded-2xl border border-slate-200 bg-white p-8 text-center space-y-2"
+      >
+        <p class="text-sm font-semibold text-slate-800">未找到匹配的线路知识栏目或专题</p>
+        <p class="text-xs text-slate-500">请尝试更换关键词（例如 IEPL、IPLC、VLESS、BGP、DNS、ChatGPT），或点击清空筛选恢复全部 8 个栏目。</p>
+      </div>
+
+      <!-- 8 Primary Category Index Blocks -->
+      <div id="route-categories-container" class="space-y-5">
+        {ROUTE_CATEGORIES.map((cat) => (
+          <article
+            id={cat.id}
+            data-cat-block={cat.id}
+            data-cat-keywords={`${cat.code} ${cat.title} ${cat.description} ${cat.keywords.join(' ')}`}
+            class="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition-all"
+          >
+            <div class="flex flex-wrap items-start justify-between gap-3 pb-3.5 border-b border-slate-200/80">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2">
+                  <span class="inline-flex items-center justify-center rounded-lg bg-cyan-50 border border-cyan-200 px-2 py-0.5 text-xs font-bold text-cyan-800">
+                    {cat.code}
+                  </span>
+                  <h2 class="text-lg font-bold text-slate-900">{cat.title}</h2>
+                </div>
+                <p class="mt-1.5 text-xs md:text-sm text-slate-600 leading-relaxed">
+                  {cat.description}
+                </p>
+              </div>
+              <a
+                href={cat.hubHref}
+                class="shrink-0 inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-cyan-700 hover:border-cyan-500 no-underline transition-colors"
+              >
+                <span>查看该栏目全部内容</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+
+            <!-- Compact Secondary Directory Grid -->
+            <div class="mt-3.5 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              {cat.subTopics.map((sub) => (
+                <a
+                  href={sub.href}
+                  data-sub-item
+                  data-sub-keywords={`${sub.title} ${sub.summary} ${sub.keywords.join(' ')}`}
+                  class="group flex flex-col justify-between rounded-xl border border-slate-200/90 bg-slate-50/70 p-3 no-underline hover:border-cyan-500 hover:bg-cyan-50/50 transition-colors"
+                >
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-sm font-semibold text-slate-900 group-hover:text-cyan-700">
+                      {sub.title}
+                    </span>
+                    {sub.badge && (
+                      <span class="shrink-0 rounded bg-cyan-50 border border-cyan-200 px-1.5 py-0.5 text-[10px] font-semibold text-cyan-800">
+                        {sub.badge}
+                      </span>
+                    )}
+                  </div>
+                  <p class="mt-1 text-xs text-slate-600 leading-snug line-clamp-2">
+                    {sub.summary}
+                  </p>
+                </a>
+              ))}
+            </div>
+
+            <!-- Related Existing Articles -->
+            <div class="mt-3.5 pt-3 border-t border-slate-200/70">
+              <div class="text-[11px] font-semibold text-slate-500 mb-2">关联深度文章</div>
+              <ul class="space-y-1.5">
+                {cat.relatedArticles.map((art) => (
+                  <li data-art-item data-art-keywords={art.title}>
+                    <a
+                      href={art.href}
+                      class="inline-flex items-center gap-2 text-xs text-slate-700 hover:text-cyan-700 no-underline"
+                    >
+                      <span class="shrink-0 rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-600">
+                        {art.tag}
+                      </span>
+                      <span class="hover:underline">{art.title}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- Right Column: Quick Navigation (~20%) -->
+    <aside aria-label="右侧快速导航" class="space-y-4 lg:sticky lg:top-20">
+      <!-- 1. 热门技术专题 -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+        <h2 class="text-sm font-bold text-slate-900 pb-2 border-b border-slate-200">热门技术专题</h2>
+        <ul class="mt-2.5 space-y-2">
+          {ROUTE_RIGHT_SIDEBAR.hotTopics.map((item) => (
+            <li>
+              <a href={item.href} class="flex items-start justify-between gap-2 text-xs text-slate-700 hover:text-cyan-700 no-underline">
+                <span class="leading-snug">{item.title}</span>
+                {item.meta && (
+                  <span class="shrink-0 rounded bg-cyan-50 px-1.5 py-0.5 text-[10px] font-medium text-cyan-800">
+                    {item.meta}
+                  </span>
+                )}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- 2. 最近更新的技术文章 -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+        <h2 class="text-sm font-bold text-slate-900 pb-2 border-b border-slate-200">最近更新的技术文章</h2>
+        <ul class="mt-2.5 space-y-2">
+          {ROUTE_RIGHT_SIDEBAR.recentArticles.map((item) => (
+            <li>
+              <a href={item.href} class="block text-xs text-slate-700 hover:text-cyan-700 no-underline leading-snug">
+                {item.title}
+              </a>
+              {item.meta && <span class="block text-[10px] text-slate-400 mt-0.5">更新：{item.meta}</span>}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- 3. 机场线路常见问题 -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+        <h2 class="text-sm font-bold text-slate-900 pb-2 border-b border-slate-200">机场线路常见问题</h2>
+        <div class="mt-2.5 space-y-2.5">
+          {ROUTE_RIGHT_SIDEBAR.faqs.map((faq) => (
+            <div class="text-xs">
+              <div class="font-semibold text-slate-800 leading-snug">{faq.q}</div>
+              <p class="mt-1 text-slate-600 leading-relaxed">{faq.a}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- 4. 热门知识入口 -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+        <h2 class="text-sm font-bold text-slate-900 pb-2 border-b border-slate-200">热门知识入口</h2>
+        <ul class="mt-2.5 space-y-1.5">
+          {ROUTE_RIGHT_SIDEBAR.knowledgeLinks.map((item) => (
+            <li>
+              <a href={item.href} class="block text-xs text-cyan-700 hover:underline no-underline py-0.5">
+                → {item.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- 5. 相关机场推荐入口 -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+        <h2 class="text-sm font-bold text-slate-900 pb-2 border-b border-slate-200">相关机场推荐入口</h2>
+        <ul class="mt-2.5 space-y-2">
+          {ROUTE_RIGHT_SIDEBAR.recommendationLinks.map((item) => (
+            <li>
+              <a href={item.href} class="flex items-center justify-between gap-2 text-xs text-slate-700 hover:text-cyan-700 no-underline">
+                <span>{item.title}</span>
+                {item.meta && (
+                  <span class="shrink-0 text-[10px] text-slate-500">{item.meta}</span>
+                )}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- 6. 返回顶部 -->
+      <button
+        type="button"
+        id="route-back-to-top"
+        class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 hover:border-cyan-500 hover:text-cyan-700 cursor-pointer shadow-xs transition-colors"
+      >
+        ↑ 返回顶部
+      </button>
+    </aside>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    // 1. Mobile directory toggle
+    var mobileToggle = document.getElementById('mobile-dir-toggle');
+    var mobilePanel = document.getElementById('mobile-dir-panel');
+    var mobileArrow = document.getElementById('mobile-dir-arrow');
+    if (mobileToggle && mobilePanel) {
+      mobileToggle.addEventListener('click', function () {
+        var isHidden = mobilePanel.classList.contains('hidden');
+        mobilePanel.classList.toggle('hidden', !isHidden);
+        mobileToggle.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        if (mobileArrow) {
+          mobileArrow.textContent = isHidden ? '收起 ▲' : '展开 ▼';
+        }
+      });
+    }
+
+    // 2. Desktop directory expand / collapse per group + toggle all
+    var toggleButtons = document.querySelectorAll('[data-dir-toggle]');
+    var toggleAllBtn = document.getElementById('desktop-toggle-all');
+
+    function setGroupExpanded(catId, expanded) {
+      var list = document.querySelector('[data-dir-list="' + catId + '"]');
+      var btn = document.querySelector('[data-dir-toggle="' + catId + '"]');
+      if (!list || !btn) return;
+      list.classList.toggle('hidden', !expanded);
+      btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      btn.textContent = expanded ? '▾' : '▸';
+    }
+
+    toggleButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var catId = btn.getAttribute('data-dir-toggle');
+        var expanded = btn.getAttribute('aria-expanded') === 'true';
+        setGroupExpanded(catId, !expanded);
+      });
+    });
+
+    if (toggleAllBtn) {
+      var allExpanded = true;
+      toggleAllBtn.addEventListener('click', function () {
+        allExpanded = !allExpanded;
+        toggleButtons.forEach(function (btn) {
+          var catId = btn.getAttribute('data-dir-toggle');
+          setGroupExpanded(catId, allExpanded);
+        });
+        toggleAllBtn.textContent = allExpanded ? '全部收起' : '全部展开';
+      });
+    }
+
+    // 3. Active category highlighting on click & scroll
+    var dirLinks = document.querySelectorAll('[data-dir-link]');
+    var mobilePills = document.querySelectorAll('[data-mobile-pill]');
+    var catBlocks = document.querySelectorAll('[data-cat-block]');
+
+    function highlightCategory(activeId) {
+      dirLinks.forEach(function (link) {
+        var id = link.getAttribute('data-dir-link');
+        var active = id === activeId;
+        link.classList.toggle('text-cyan-700', active);
+        link.classList.toggle('text-slate-800', !active);
+      });
+      mobilePills.forEach(function (pill) {
+        var id = pill.getAttribute('data-mobile-pill');
+        var active = id === activeId;
+        pill.classList.toggle('border-cyan-600', active);
+        pill.classList.toggle('bg-cyan-50', active);
+      });
+    }
+
+    dirLinks.forEach(function (link) {
+      link.addEventListener('click', function () {
+        var id = link.getAttribute('data-dir-link');
+        if (id) {
+          highlightCategory(id);
+          setGroupExpanded(id, true);
+        }
+      });
+    });
+
+    if ('IntersectionObserver' in window && catBlocks.length > 0) {
+      var observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var id = entry.target.getAttribute('data-cat-block');
+              if (id) highlightCategory(id);
+            }
+          });
+        },
+        { rootMargin: '-20% 0px -65% 0px', threshold: 0.01 }
+      );
+      catBlocks.forEach(function (block) {
+        observer.observe(block);
+      });
+    }
+
+    // 4. Live search filter across categories, secondary topics, articles, and keywords
+    var searchInput = document.getElementById('route-portal-search');
+    var clearBtn = document.getElementById('route-search-clear');
+    var statusEl = document.getElementById('route-search-status');
+    var emptyEl = document.getElementById('route-search-empty');
+
+    function applyFilter() {
+      if (!searchInput) return;
+      var q = searchInput.value.trim().toLowerCase();
+      if (clearBtn) {
+        clearBtn.classList.toggle('hidden', q.length === 0);
+      }
+
+      if (!q) {
+        catBlocks.forEach(function (block) {
+          block.classList.remove('hidden');
+          block.querySelectorAll('[data-sub-item]').forEach(function (item) {
+            item.classList.remove('hidden');
+          });
+        });
+        if (emptyEl) emptyEl.classList.add('hidden');
+        if (statusEl) statusEl.textContent = '共收录 8 个一级技术栏目、40 个二级专题入口与精选深度文章。';
+        return;
+      }
+
+      var visibleCats = 0;
+      var visibleSubs = 0;
+
+      catBlocks.forEach(function (block) {
+        var catText = (block.getAttribute('data-cat-keywords') || '').toLowerCase();
+        var catMatches = catText.indexOf(q) !== -1;
+        var subItems = block.querySelectorAll('[data-sub-item]');
+        var artItems = block.querySelectorAll('[data-art-item]');
+
+        var subMatchCount = 0;
+        subItems.forEach(function (item) {
+          var subText = (item.getAttribute('data-sub-keywords') || '').toLowerCase();
+          var matched = catMatches || subText.indexOf(q) !== -1;
+          item.classList.toggle('hidden', !matched);
+          if (matched) subMatchCount++;
+        });
+
+        var artMatches = false;
+        artItems.forEach(function (art) {
+          var artText = (art.getAttribute('data-art-keywords') || '').toLowerCase();
+          if (artText.indexOf(q) !== -1) artMatches = true;
+        });
+
+        var showBlock = catMatches || subMatchCount > 0 || artMatches;
+        if (artMatches && subMatchCount === 0) {
+          subItems.forEach(function (item) {
+            item.classList.remove('hidden');
+          });
+          subMatchCount = subItems.length;
+        }
+
+        block.classList.toggle('hidden', !showBlock);
+        if (showBlock) {
+          visibleCats++;
+          visibleSubs += subMatchCount;
+        }
+      });
+
+      if (emptyEl) emptyEl.classList.toggle('hidden', visibleCats > 0);
+      if (statusEl) {
+        statusEl.textContent = visibleCats > 0
+          ? '筛选结果：匹配 ' + visibleCats + ' 个技术栏目、' + visibleSubs + ' 个相关专题入口。'
+          : '未找到与 “' + searchInput.value.trim() + '” 匹配的栏目或专题。';
+      }
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', applyFilter);
+    }
+    if (clearBtn && searchInput) {
+      clearBtn.addEventListener('click', function () {
+        searchInput.value = '';
+        applyFilter();
+        searchInput.focus();
+      });
+    }
+
+    // 5. Back to top
+    var backToTopBtn = document.getElementById('route-back-to-top');
+    if (backToTopBtn) {
+      backToTopBtn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+  })();
+</script>

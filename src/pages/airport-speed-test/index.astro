@@ -1,0 +1,19 @@
+---
+import CategoryLayout from '../../layouts/CategoryLayout.astro';
+import HomeSectionBlock, { type HomepageSection } from '../../components/homepage/HomeSectionBlock.astro';
+import sectionsData from '../../data/homepage-sections.json';
+
+const sections = (sectionsData.sections as HomepageSection[]).filter((s) => s.order === 11 || s.order === 12);
+---
+
+<CategoryLayout
+  title="机场测速指南与稳定性分析"
+  keyword="机场测速"
+  description="科学测量机场节点真连接延迟、晚高峰吞吐稳定性与MTR丢包率的方法论。"
+  summary="科学的机场测速应关注URL-Test真连接延迟、晚高峰连续可用率与单线程吞吐，而非空载跑分截图。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '机场测速' }]}
+>
+  <div class="space-y-6">
+    {sections.map((section) => <HomeSectionBlock section={section} />)}
+  </div>
+</CategoryLayout>

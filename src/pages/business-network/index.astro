@@ -1,0 +1,22 @@
+---
+import CategoryLayout from '../../layouts/CategoryLayout.astro';
+import HomeSectionBlock, { type HomepageSection } from '../../components/homepage/HomeSectionBlock.astro';
+import sectionsData from '../../data/homepage-sections.json';
+
+const sections = (sectionsData.sections as HomepageSection[]).filter((s) => s.id === 'section-12');
+---
+
+<CategoryLayout
+  title="跨境电商与海外业务网络指南 — 2027机场榜"
+  keyword="跨境电商网络环境"
+  description="界定普通共享机场与多店铺防关联静态IP的适用边界，覆盖亚马逊选品调研、海外SaaS视频会议及TikTok/YouTube创作者上传要求。"
+  summary="普通共享机场适合行业调研、SaaS协作与资料检索；但多店铺跨境卖家后台必须采用独享静态IP严格隔离，切忌共用共享节点。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '跨境电商与海外业务' }]}
+  updatedAt="2026-12-10"
+>
+  <div class="space-y-6">
+    {sections.map((section) => (
+      <HomeSectionBlock section={section} />
+    ))}
+  </div>
+</CategoryLayout>

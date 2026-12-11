@@ -1,0 +1,73 @@
+/* 强制响应式布局与防竖排、防溢出规范 */
+
+.jcb-no-vertical-text {
+  writing-mode: horizontal-tb !important;
+  word-break: keep-all;
+}
+
+.jcb-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.jcb-table-scroll table {
+  width: 100%;
+  min-width: 780px;
+  border-collapse: collapse;
+}
+
+.jcb-table-scroll th,
+.jcb-table-scroll td {
+  writing-mode: horizontal-tb;
+  white-space: nowrap;
+  padding: 0.75rem 0.9rem;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.jcb-table-scroll td.jcb-summary-cell {
+  white-space: normal;
+  min-width: 240px;
+  max-width: 340px;
+}
+
+.jcb-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  background-color: #0891b2;
+  color: #ffffff !important;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.jcb-btn-primary:hover {
+  background-color: #0e7490;
+}
+
+.jcb-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  color: #0f172a !important;
+  text-decoration: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.jcb-btn-outline:hover {
+  border-color: #0891b2;
+  background-color: #f0f9ff;
+}

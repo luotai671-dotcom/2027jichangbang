@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="隐私政策 — 2027机场榜"
+  description="2027机场榜隐私保护说明：纯静态架构无用户注册登录收集、本地主题偏好存储与全站本地Pagefind检索隐私原则。"
+  type="website"
+  updatedAt="2026-12-10"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '隐私政策', url: '/privacy/' }
+  ]}
+>
+  <article class="mx-auto max-w-4xl rounded-2xl border border-slate-200 bg-white p-6 md:p-8 shadow-xs space-y-5">
+    <header class="border-b border-slate-200 pb-4">
+      <h1 class="text-2xl md:text-3xl font-extrabold text-slate-900">隐私政策</h1>
+      <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+        2027机场榜重视访客隐私保护。本站采用静态优先架构，不要求用户注册本站账号，也不收集或存储用户的个人身份信息、代理订阅链接或浏览习惯数据。
+      </p>
+    </header>
+
+    <section class="space-y-2 text-sm text-slate-700 leading-relaxed">
+      <h2 class="text-lg font-bold text-slate-900">一、本地存储与搜索机制</h2>
+      <ul class="list-disc pl-5 space-y-1.5">
+        <li><strong>主题切换偏好</strong>：仅在您的浏览器本地 <code>localStorage</code> 保存浅色/深色模式选择，不上传至任何服务器。</li>
+        <li><strong>站内全文检索</strong>：本站使用 Pagefind 静态离线索引在您的浏览器本地完成检索计算，不向第三方搜索引擎发送个人查询档案。</li>
+        <li><strong>外部链接跳转</strong>：点击第三方机场官网或开源软件仓库链接离开本站后，受目标站点各自的隐私政策约束。</li>
+      </ul>
+    </section>
+
+    <section class="pt-3 border-t border-slate-200 flex flex-wrap gap-3 text-xs font-semibold">
+      <a href="/airport-risk-guide/privacy-protection-while-proxying/" class="text-cyan-700 hover:underline no-underline">→ 科学上网个人隐私防护指南</a>
+      <a href="/disclaimer/" class="text-cyan-700 hover:underline no-underline">→ 免责声明与商业披露</a>
+    </section>
+  </article>
+</BaseLayout>

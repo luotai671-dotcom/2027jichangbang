@@ -1,0 +1,46 @@
+---
+import '../styles/global.css';
+import SeoHead, { type BreadcrumbItem } from '../components/seo/SeoHead.astro';
+import HeaderNav from '../components/navigation/HeaderNav.astro';
+import SiteFooter from '../components/layout/SiteFooter.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  type?: 'website' | 'article';
+  updatedAt?: string;
+  breadcrumbs?: BreadcrumbItem[];
+  isCollectionPage?: boolean;
+}
+
+const {
+  title,
+  description,
+  type = 'website',
+  updatedAt = '2026-12-10',
+  breadcrumbs = [{ name: '首页', url: '/' }],
+  isCollectionPage = false
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <SeoHead
+      title={title}
+      description={description}
+      pathname={Astro.url.pathname}
+      type={type}
+      updatedAt={updatedAt}
+      breadcrumbs={breadcrumbs}
+      isCollectionPage={isCollectionPage}
+    />
+  </head>
+  <body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+    <HeaderNav />
+    <main class="jcb-container flex-1 py-6 md:py-8">
+      <slot />
+    </main>
+    <SiteFooter />
+  </body>
+</html>

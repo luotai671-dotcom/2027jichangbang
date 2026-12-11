@@ -1,0 +1,161 @@
+---
+const siteUrl = import.meta.env.SITE_URL?.trim() || process.env.SITE_URL?.trim() || '';
+
+const footerColumns = [
+  {
+    id: 'col-rec',
+    title: '机场推荐',
+    hubHref: '/airport-recommendation/',
+    links: [
+      { label: '机场推荐', href: '/airport-recommendation/' },
+      { label: '新手机场推荐', href: '/airport-recommendation/beginner-first-day-checklist/' },
+      { label: '稳定机场推荐', href: '/airport-speed-test/peak-hour-stability-method/' },
+      { label: '高性价比机场推荐', href: '/airport-recommendation/value-criteria/' },
+      { label: '便宜机场推荐', href: '/airport-recommendation/cheap-vs-premium-airports/' },
+      { label: '专线机场推荐', href: '/airport-ranking/dedicated/' }
+    ]
+  },
+  {
+    id: 'col-rank',
+    title: '排行榜与品牌评测',
+    hubHref: '/airport-reviews/',
+    links: [
+      { label: '2027机场排行榜', href: '/airport-ranking/' },
+      { label: '23家机场品牌库', href: '/airport-reviews/brands-overview-23/' },
+      { label: '机场深度评测', href: '/airport-reviews/shandianshu/' },
+      { label: '机场横向对比', href: '/airport-reviews/comparison-23/' },
+      { label: '品牌资料核验', href: '/airport-reviews/how-to-analyze-public-brand-data/' },
+      { label: '评测方法说明', href: '/airport-reviews/how-to-judge-review-evidence/' }
+    ]
+  },
+  {
+    id: 'col-tech',
+    title: '价格、线路与教程',
+    hubHref: '/airport-tutorials/',
+    links: [
+      { label: '机场套餐价格', href: '/airport-pricing/' },
+      { label: '月付与年付对比', href: '/airport-pricing/monthly-vs-annual/' },
+      { label: 'IEPL与IPLC解析', href: '/airport-network/iepl-vs-iplc/' },
+      { label: 'Clash使用教程', href: '/airport-tutorials/clients/clash-verge-rev/' },
+      { label: 'Shadowrocket教程', href: '/airport-tutorials/clients/shadowrocket/' },
+      { label: 'v2rayN教程', href: '/airport-tutorials/clients/v2rayn/' }
+    ]
+  },
+  {
+    id: 'col-risk',
+    title: '避坑与网站服务',
+    hubHref: '/airport-risk-guide/',
+    links: [
+      { label: '机场避坑指南', href: '/airport-risk-guide/' },
+      { label: '机场安全与隐私', href: '/airport-risk-guide/privacy-protection-while-proxying/' },
+      { label: '节点故障排查', href: '/airport-risk-guide/sudden-connection-failure-debug/' },
+      { label: '关于本站', href: '/about/' },
+      { label: '联系方式', href: '/contact/' },
+      { label: '隐私政策', href: '/privacy/' },
+      { label: '免责声明', href: '/disclaimer/' },
+      { label: '网站更新日志', href: '/changelog/' },
+      { label: 'Sitemap', href: '/sitemap.xml' }
+    ]
+  }
+];
+---
+
+<footer class="mt-16 border-t border-slate-200 bg-slate-900 text-slate-300">
+  <div class="jcb-container py-10 space-y-8">
+    <!-- 5-Column Responsive Grid -->
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-5 lg:gap-8">
+      <!-- Column 1: Brand Introduction -->
+      <div class="space-y-3">
+        <a href="/" class="inline-flex items-center gap-2.5 no-underline">
+          <img src="/logo.svg" alt="2027机场榜 Logo" width="30" height="30" class="h-7 w-7 rounded-lg" />
+          <strong class="text-base font-bold tracking-tight text-white">2027机场榜</strong>
+        </a>
+        <p class="text-xs leading-relaxed text-slate-300 m-0">
+          独立机场推荐与资料评测门户，专注机场推荐、机场排行榜、品牌资料核验、线路技术分析、套餐价格比较与客户端使用教程。
+        </p>
+        <p class="text-[11px] leading-relaxed text-slate-400 m-0">
+          坚持静态优先架构与开源客户端生态，所有品牌资料与优惠信息均保留可核验来源。
+        </p>
+      </div>
+
+      <!-- Columns 2–5: Collapsible on Mobile, Expanded on Tablet/Desktop -->
+      {footerColumns.map((col) => (
+        <details class="group rounded-xl border border-slate-800 bg-slate-900/60 md:border-0 md:bg-transparent" data-jcb-footer-col open>
+          <summary class="flex items-center justify-between px-4 py-3 text-sm font-semibold text-white cursor-pointer list-none md:px-0 md:py-0 md:pb-2.5 md:border-b md:border-slate-800 md:cursor-default">
+            <a
+              href={col.hubHref}
+              class="text-white hover:text-cyan-300 no-underline"
+            >
+              {col.title}
+            </a>
+            <span class="text-xs text-slate-400 group-open:rotate-180 transition-transform md:hidden" aria-hidden="true">▾</span>
+          </summary>
+          <div class="px-4 pb-3.5 pt-1 md:px-0 md:pb-0 md:pt-3">
+            <ul class="space-y-2 p-0 m-0 list-none text-xs">
+              {col.links.map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    class="text-slate-300 hover:text-cyan-300 no-underline transition-colors"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+              <li class="pt-1">
+                <a
+                  href={col.hubHref}
+                  class="inline-flex items-center gap-1 text-[11px] font-semibold text-cyan-400 hover:text-cyan-300 no-underline"
+                >
+                  <span>查看全部</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </details>
+      ))}
+    </div>
+
+    <!-- Footer Core Natural-Language Guide + Commercial Disclosure -->
+    <div class="grid grid-cols-1 gap-4 rounded-2xl border border-slate-800 bg-slate-950/50 p-5 lg:grid-cols-[2fr_1fr]">
+      <div class="space-y-1.5">
+        <h2 class="m-0 text-sm font-bold text-white">机场推荐与机场排行榜参考指南</h2>
+        <p class="m-0 text-xs leading-relaxed text-slate-400">
+          2027机场榜围绕机场推荐、机场排行榜、机场品牌评测、机场价格比较、线路技术、客户端教程与机场避坑等核心主题持续整理结构化知识。本站基于各服务商公开披露的起步价格、线路架构与协议参数建立资料档案，严格区分商业展示顺序与实际评测记录；对于尚未经过统一环境复核的延迟、速度或解锁能力，一律如实标注为「待核实」，不编造测试数据或虚假排行。
+        </p>
+      </div>
+      <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-3.5 space-y-1">
+        <div class="text-xs font-semibold text-amber-300">商业推广披露声明</div>
+        <p class="m-0 text-[11px] leading-relaxed text-slate-400">
+          本站部分品牌链接可能包含商业推广或邀请注册参数。相关展示顺序属于网站商业展示安排，不代表独立实测成绩或绝对性能排名。用户应结合实际需求、套餐条款和可核验资料自行判断。
+        </p>
+      </div>
+    </div>
+
+    <!-- Bottom Legal / Environment Bar -->
+    <div class="flex flex-col gap-2 border-t border-slate-800 pt-5 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+      <span>© 2027 2027机场榜 · 原创静态架构（Astro + Tailwind CSS + Pagefind）</span>
+      <span>{siteUrl ? `生产域名：${siteUrl}` : '当前环境：预览环境（noindex 保护中）'}</span>
+    </div>
+  </div>
+</footer>
+
+<script is:inline>
+  (function () {
+    var cols = document.querySelectorAll('[data-jcb-footer-col]');
+    if (!cols.length) return;
+    function syncFooterCols() {
+      var isTabletOrDesktop = window.innerWidth >= 768;
+      cols.forEach(function (el) {
+        if (isTabletOrDesktop) {
+          el.setAttribute('open', '');
+        } else {
+          el.removeAttribute('open');
+        }
+      });
+    }
+    syncFooterCols();
+    window.addEventListener('resize', syncFooterCols);
+  })();
+</script>

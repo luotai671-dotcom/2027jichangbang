@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 280" width="880" height="280" role="img" aria-labelledby="sr-title cv-desc">
+  <title id="sr-title">Shadowrocket 小火箭 iOS 订阅配置流程示意图</title>
+  <desc id="cv-desc">展示外区Apple ID规范获取、URL或扫码导入订阅、选择配置路由模式与启用iOS系统VPN开关的四步流程。</desc>
+  <rect width="880" height="280" rx="16" fill="#0f172a"/>
+  <text x="28" y="34" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Shadowrocket（小火箭）iOS 订阅配置 · 原创操作流程示意图</text>
+  <text x="28" y="54" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">2027机场榜技术制图（流程结构示意，实际界面以 App Store 正版为准）</text>
+
+  <!-- Step 1 -->
+  <rect x="28" y="80" width="192" height="148" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <rect x="42" y="94" width="52" height="20" rx="6" fill="#0891b2"/>
+  <text x="68" y="108" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="11" font-weight="700">01 准备</text>
+  <text x="42" y="138" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="13" font-weight="700">正版安装与安全</text>
+  <text x="42" y="160" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">仅在 App Store 登录</text>
+  <text x="42" y="178" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">外区 Apple ID 下载</text>
+  <text x="42" y="200" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="10">禁止在系统设置登录共享ID</text>
+
+  <path d="M226 154 L244 154" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow-sr)"/>
+
+  <!-- Step 2 -->
+  <rect x="248" y="80" width="192" height="148" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <rect x="262" y="94" width="52" height="20" rx="6" fill="#0891b2"/>
+  <text x="288" y="108" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="11" font-weight="700">02 导入</text>
+  <text x="262" y="138" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="13" font-weight="700">添加订阅链接</text>
+  <text x="262" y="160" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">右上角「+」→ 类型 Subscribe</text>
+  <text x="262" y="178" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">或直接扫描机场面板二维码</text>
+  <text x="262" y="200" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="10">建议在设置开启「打开时更新」</text>
+
+  <path d="M446 154 L464 154" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow-sr)"/>
+
+  <!-- Step 3 -->
+  <rect x="468" y="80" width="192" height="148" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <rect x="482" y="94" width="52" height="20" rx="6" fill="#0891b2"/>
+  <text x="508" y="108" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="11" font-weight="700">03 分流</text>
+  <text x="482" y="138" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="13" font-weight="700">全局路由与测速</text>
+  <text x="482" y="160" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">全局路由保持「配置」模式</text>
+  <text x="482" y="178" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">点击「连通性测试」选节点</text>
+  <text x="482" y="200" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="10">日常勿长期使用全局代理</text>
+
+  <path d="M666 154 L684 154" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow-sr)"/>
+
+  <!-- Step 4 -->
+  <rect x="688" y="80" width="164" height="148" rx="12" fill="#0e7490" stroke="#22d3ee" stroke-width="1.5"/>
+  <rect x="702" y="94" width="52" height="20" rx="6" fill="#0f172a"/>
+  <text x="728" y="108" text-anchor="middle" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="700">04 连接</text>
+  <text x="702" y="138" fill="#ffffff" font-family="system-ui, sans-serif" font-size="13" font-weight="700">开启系统 VPN</text>
+  <text x="702" y="160" fill="#e0f2fe" font-family="system-ui, sans-serif" font-size="11">打开顶部总开关</text>
+  <text x="702" y="178" fill="#e0f2fe" font-family="system-ui, sans-serif" font-size="11">首次需输入锁屏密码</text>
+  <text x="702" y="200" fill="#fef08a" font-family="system-ui, sans-serif" font-size="10">确认右上角 VPN 图标出现</text>
+
+  <text x="28" y="256" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">排错提示：若出现节点全 Timeout，优先核实 iOS 系统时间是否为自动设置，并确认订阅未过期。</text>
+  <defs>
+    <marker id="arrow-sr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+</svg>

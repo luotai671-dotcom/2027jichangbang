@@ -1,0 +1,22 @@
+---
+import CategoryLayout from '../../layouts/CategoryLayout.astro';
+import HomeSectionBlock, { type HomepageSection } from '../../components/homepage/HomeSectionBlock.astro';
+import sectionsData from '../../data/homepage-sections.json';
+
+const sections = (sectionsData.sections as HomepageSection[]).filter((s) => s.id === 'section-11');
+---
+
+<CategoryLayout
+  title="Netflix与流媒体使用场景指南 — 2027机场榜"
+  keyword="流媒体解锁机场"
+  description="解析Netflix、Disney+与YouTube 4K流媒体解锁机制、原生IP与DNS解锁区别、4K流量消耗测算及Apple TV大屏接入方案。"
+  summary="流畅看4K流媒体需要25Mbps以上晚高峰单线程带宽与充足1x流量配额，同时依赖落地原生IP或DNS二次解锁支持。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: 'Netflix与流媒体场景' }]}
+  updatedAt="2026-12-10"
+>
+  <div class="space-y-6">
+    {sections.map((section) => (
+      <HomeSectionBlock section={section} />
+    ))}
+  </div>
+</CategoryLayout>

@@ -1,0 +1,50 @@
+# 2027机场榜
+
+> 独立原创中文机场推荐与资料型评测门户（Site: https://2027tizibang.click）。围绕「机场推荐」提供 20 大内容板块、86 篇原创专题文章与 23 家固定商业展示品牌资料型评测，不编造实测速度、延迟或用户评价。
+
+## 20 大核心内容板块
+- 01. [2027机场推荐综合指南](https://2027tizibang.click/airport-recommendation/): 围绕第一核心词「机场推荐」，建立全局选型决策树、四维筛选标准与主备容灾组合方案。
+- 02. [机场品牌排行榜与选择参考](https://2027tizibang.click/airport-ranking/): 拆解 1–23 家固定商业展示顺序的阅读方法、横向比较维度与常见榜单反常识。
+- 03. [高性价比机场推荐](https://2027tizibang.click/airport-recommendation/value-criteria/): 聚焦 10–18 元均衡价位段的单位流量成本、1x 倍率占比与稳定性平衡。
+- 04. [便宜机场与低预算选购](https://2027tizibang.click/airport-ranking/budget/): 面向学生与轻量检索用户，拆解 8–10 元入门月付机场的适用边界与防踩坑要点。
+- 05. [IEPL与IPLC专线机场研究](https://2027tizibang.click/airport-network/): 解析 IEPL 与 IPLC 国际跨境专线原理、封装层级、扩容成本与 23 家品牌线路分布。
+- 06. [稳定性与晚高峰使用分析](https://2027tizibang.click/airport-speed-test/peak-hour-stability-method/): 分析 20:00–23:00 晚高峰国际出口拥塞规律、三网互联差异与连续稳定性验证方法。
+- 07. [新手机场选择与入门指南](https://2027tizibang.click/airport-recommendation/beginner-first-day-checklist/): 帮助零基础新手理解机场订阅概念、完成购前本地核查并顺利度过第一天配置。
+- 08. [月付机场与长期套餐对比](https://2027tizibang.click/airport-pricing/): 对比单月试水风控、年付沉没隐患与优惠券折后真实现金流支出。
+- 09. [大流量机场选择指南](https://2027tizibang.click/airport-pricing/high-bandwidth-guide/): 面向 4K 影音、模型下载与多端共享家庭的高流量套餐选型、按量包与倍率管理。
+- 10. [ChatGPT与Claude专用网络环境](https://2027tizibang.click/ai-network/): 聚焦 AI 对话工具与编程 CLI 对落地地区合规、IP 纯净度及防降智隔离的真实要求。
+- 11. [Netflix与流媒体使用场景](https://2027tizibang.click/streaming-guide/): 拆解原生 IP 与 DNS 解锁差异、4K 观影单线程带宽测算及 Apple TV 大屏接入方案。
+- 12. [跨境电商与海外业务网络](https://2027tizibang.click/business-network/): 界定共享机场与店铺防关联独享 IP 边界，覆盖海外 SaaS 视频会议与创作者上传需求。
+- 13. [Clash客户端机场使用指南](https://2027tizibang.click/airport-tutorials/clash-verge-subscription/): 覆盖 Clash Verge Rev 与 Mihomo 内核的订阅导入、Rule 规则覆写与 TUN 模式。
+- 14. [Shadowrocket机场使用指南](https://2027tizibang.click/airport-tutorials/shadowrocket-add-subscription/): 专注 iOS 小火箭（Shadowrocket）外区账号防锁机规范、订阅导入与配置分流设置。
+- 15. [Windows与Android客户端配置](https://2027tizibang.click/airport-tutorials/): 覆盖 Windows v2rayN、Android Clash Meta / v2rayNG 及全平台 sing-box 配置与保活。
+- 16. [机场线路类型与技术原理](https://2027tizibang.click/airport-knowledge/): 系统科普加密代理工作流、国内入口与海外落地分工、BGP 中转与原生 IP 技术概念。
+- 17. [节点速度、延迟与丢包知识](https://2027tizibang.click/airport-speed-test/): 建立单线程科学测速规范，解读 URL-Test 真连接延迟与 0% 丢包率的核心意义。
+- 18. [机场连接失败与故障排查](https://2027tizibang.click/airport-tutorials/node-timeout-system-time-fix/): 集中解决订阅更新 Failed to fetch、节点全部 Timeout 与关闭代理后浏览器断网修复。
+- 19. [机场跑路风险与订阅安全](https://2027tizibang.click/airport-risk-guide/): 建立购前条款六步核查、跑路前兆识别、透明边界评估与订阅防泄露安全防线。
+- 20. [23家机场品牌深度测评与横向对比](https://2027tizibang.click/airport-reviews/): 汇总 23 家收录品牌横向参数对比、真实实测证据规范并直连各家独立资料型测评。
+
+## 23 家收录品牌档案（固定商业展示序 1-23）
+- #1 闪电鼠 (https://2027tizibang.click/airport-reviews/shandianshu/): ¥8/月起, 线路 IEPL/内网专线, 协议 VLESS, 评测类型: 资料型评测
+- #2 大佬云 (https://2027tizibang.click/airport-reviews/dalaoyun/): ¥8/月起, 线路 IEPL, 协议 VLESS, 评测类型: 资料型评测
+- #3 神行加速 (https://2027tizibang.click/airport-reviews/shenxing/): ¥15/月起, 线路 IEPL, 协议 VLESS, 评测类型: 资料型评测
+- #4 环球梯 (https://2027tizibang.click/airport-reviews/huanqiuti/): ¥8/月起, 线路 内网专线/IEPL, 协议 VLESS, 评测类型: 资料型评测
+- #5 榴莲云 (https://2027tizibang.click/airport-reviews/liulianyun/): ¥8/月起, 线路 IEPL, 协议 VLESS, 评测类型: 资料型评测
+- #6 云界线 (https://2027tizibang.click/airport-reviews/yunjiexian/): ¥15/月起, 线路 IEPL, 协议 VLESS, 评测类型: 资料型评测
+- #7 极连云 (https://2027tizibang.click/airport-reviews/jilianyun/): ¥18/月起, 线路 IEPL, 协议 VLESS, 评测类型: 资料型评测
+- #8 灵动云 (https://2027tizibang.click/airport-reviews/lingdongyun/): ¥20/月起, 线路 IPLC专线, 协议 VLESS, 评测类型: 资料型评测
+- #9 光年梯 (https://2027tizibang.click/airport-reviews/guangnianti/): ¥10/月起, 线路 IEPL, 协议 VLESS, 评测类型: 资料型评测
+- #10 鲲鹏加速 (https://2027tizibang.click/airport-reviews/kunpeng/): ¥15/月起, 线路 IPLC专线, 协议 VLESS, 评测类型: 资料型评测
+- #11 飞V (https://2027tizibang.click/airport-reviews/flyv/): ¥25/月起, 线路 IEPL, 协议 VLESS, 评测类型: 资料型评测
+- #12 光速云 (https://2027tizibang.click/airport-reviews/guangsuyun/): ¥15/月起, 线路 IPLC专线, 协议 VLESS, 评测类型: 资料型评测
+- #13 暮光加速 (https://2027tizibang.click/airport-reviews/muguang/): ¥20/月起, 线路 IPLC专线, 协议 VLESS, 评测类型: 资料型评测
+- #14 星岛梦 (https://2027tizibang.click/airport-reviews/xingdaomeng/): ¥20/月起, 线路 IPLC专线, 协议 VLESS, 评测类型: 资料型评测
+- #15 二猫云 (https://2027tizibang.click/airport-reviews/ermaoyun/): ¥25/月起, 线路 IEPL, 协议 VLESS, 评测类型: 资料型评测
+- #16 速界 (https://2027tizibang.click/airport-reviews/sujie/): ¥15/月起, 线路 IPLC专线, 协议 VLESS, 评测类型: 资料型评测
+- #17 闪跃 (https://2027tizibang.click/airport-reviews/shanyue/): ¥24/月起, 线路 IEPL, 协议 VLESS, 评测类型: 资料型评测
+- #18 隐形人 (https://2027tizibang.click/airport-reviews/yinxingren/): ¥24/月起, 线路 IPLC专线, 协议 VLESS, 评测类型: 资料型评测
+- #19 云图 (https://2027tizibang.click/airport-reviews/yuntu/): ¥20/月起, 线路 IPLC专线, 协议 VLESS, 评测类型: 资料型评测
+- #20 浪网 (https://2027tizibang.click/airport-reviews/langwang/): ¥30/月起, 线路 IPLC专线, 协议 VLESS, 评测类型: 资料型评测
+- #21 梯子云 (https://2027tizibang.click/airport-reviews/tiziyun/): ¥25/月起, 线路 IPLC专线, 协议 VLESS, 评测类型: 资料型评测
+- #22 边缘节点 (https://2027tizibang.click/airport-reviews/bianyuanjiedian/): ¥22/月起, 线路 待核实, 协议 VLESS, 评测类型: 资料型评测
+- #23 瞬云 (https://2027tizibang.click/airport-reviews/shunyun/): ¥20/月起, 线路 IPLC专线, 协议 VLESS, 评测类型: 资料型评测

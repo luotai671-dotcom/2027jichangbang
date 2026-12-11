@@ -1,0 +1,3 @@
+# 预览环境默认禁止抓取，正式域名确定并配置 SITE_URL 后再开放生产抓取
+User-agent: *
+Disallow: /

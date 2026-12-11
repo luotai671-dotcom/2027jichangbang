@@ -1,0 +1,19 @@
+---
+import CategoryLayout from '../../layouts/CategoryLayout.astro';
+import HomeSectionBlock, { type HomepageSection } from '../../components/homepage/HomeSectionBlock.astro';
+import sectionsData from '../../data/homepage-sections.json';
+
+const sections = (sectionsData.sections as HomepageSection[]).filter((s) => s.order === 15 || s.order === 16);
+---
+
+<CategoryLayout
+  title="机场知识百科与代理网络术语大全"
+  keyword="机场知识百科"
+  description="系统科普VLESS、Trojan、Shadowsocks、Hysteria 2协议及流量倍率、Fake-IP、TUN模式等核心术语。"
+  summary="理解底层代理协议与计费术语，有助于在选型时识破虚标流量并优化本地分流体验。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '知识百科' }]}
+>
+  <div class="space-y-6">
+    {sections.map((section) => <HomeSectionBlock section={section} />)}
+  </div>
+</CategoryLayout>

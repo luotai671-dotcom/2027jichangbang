@@ -1,0 +1,43 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "2027机场榜品牌数据库规范",
+  "type": "object",
+  "required": ["schema_version", "expected_total", "imported_count", "source_status", "brands"],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "expected_total": { "type": "integer", "const": 23 },
+    "imported_count": { "type": "integer" },
+    "source_status": { "type": "string" },
+    "brands": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "slug",
+          "name",
+          "is_featured",
+          "verification_status",
+          "plans",
+          "lines",
+          "protocols",
+          "coupon_code",
+          "affiliate_url"
+        ],
+        "properties": {
+          "id": { "type": "string" },
+          "slug": { "type": "string" },
+          "name": { "type": "string" },
+          "is_featured": { "type": "boolean" },
+          "verification_status": { "type": "string", "enum": ["待核实", "部分核实", "已核实"] },
+          "plans": { "type": "array" },
+          "lines": { "type": "array", "items": { "type": "string" } },
+          "protocols": { "type": "array", "items": { "type": "string" } },
+          "coupon_code": { "type": "string" },
+          "affiliate_url": { "type": "string" },
+          "notes": { "type": "string" }
+        }
+      }
+    }
+  }
+}

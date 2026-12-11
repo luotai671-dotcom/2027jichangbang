@@ -1,0 +1,150 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import articlesData from '../../data/articles.json';
+import sectionsData from '../../data/homepage-sections.json';
+import type { HomepageSection } from '../../components/homepage/HomeSectionBlock.astro';
+
+interface ArticleMeta {
+  id: string;
+  title: string;
+  slug: string;
+  url: string;
+  primaryKeyword: string;
+  secondaryKeywords: string[];
+  tertiaryKeywords: string[];
+  sectionId: string;
+  category: string;
+  searchIntent: string;
+  description: string;
+  summary: string;
+  publishDate: string;
+  updatedDate: string;
+  author: string;
+  wordCount: number;
+  status: string;
+  sources: string[];
+  relatedArticles: string[];
+}
+
+export async function getStaticPaths() {
+  const entries = await getCollection('articles');
+  const entryMap = new Map<string, CollectionEntry<'articles'>>();
+  for (const e of entries) {
+    const id = e.id.replace(/\.mdx?$/, '');
+    entryMap.set(id, e);
+  }
+
+  const sections = sectionsData.sections as HomepageSection[];
+  const sectionMap = new Map<string, HomepageSection>(sections.map((s) => [s.id, s]));
+
+  const paths: Array<{
+    params: { category: string; slug: string };
+    props: {
+      article: ArticleMeta;
+      entry: CollectionEntry<'articles'>;
+      sectionTitle: string;
+      sectionUrl: string;
+      resolvedRelated: Array<{ title: string; url: string }>;
+      prevArticle: { title: string; url: string } | null;
+      nextArticle: { title: string; url: string } | null;
+    };
+  }> = [];
+
+  const allArticles = articlesData.articles as ArticleMeta[];
+  const byUrl = new Map<string, ArticleMeta>(allArticles.map((a) => [a.url, a]));
+
+  const seen = new Set<string>();
+  for (const article of allArticles) {
+    const parts = article.url.replace(/^\/+|\/+$/g, '').split('/');
+    if (parts.length !== 2) continue;
+    const [category, slug] = parts;
+    const key = `${category}/${slug}`;
+    if (seen.has(key)) continue;
+    const entry = entryMap.get(article.id);
+    if (!entry) continue;
+    seen.add(key);
+
+    const sec = sectionMap.get(article.sectionId);
+    const sameCat = allArticles.filter((a) => a.url.split('/').filter(Boolean)[0] === category);
+    const idxInCat = sameCat.findIndex((a) => a.id === article.id);
+    const prevArticle = idxInCat > 0 ? { title: sameCat[idxInCat - 1].title, url: sameCat[idxInCat - 1].url } : null;
+    const nextArticle = idxInCat >= 0 && idxInCat < sameCat.length - 1 ? { title: sameCat[idxInCat + 1].title, url: sameCat[idxInCat + 1].url } : null;
+    const resolvedRelated = article.relatedArticles.map((u) => ({
+      title: byUrl.get(u)?.title ?? u,
+      url: u
+    }));
+    paths.push({
+      params: { category, slug },
+      props: {
+        article,
+        entry,
+        sectionTitle: sec?.title ?? article.category,
+        sectionUrl: sec?.sectionUrl ?? `/${category}/`,
+        resolvedRelated,
+        prevArticle,
+        nextArticle
+      }
+    });
+  }
+
+  return paths;
+}
+
+interface Props {
+  article: ArticleMeta;
+  entry: CollectionEntry<'articles'>;
+  sectionTitle: string;
+  sectionUrl: string;
+  resolvedRelated: Array<{ title: string; url: string }>;
+  prevArticle: { title: string; url: string } | null;
+  nextArticle: { title: string; url: string } | null;
+}
+
+const { article, entry, sectionTitle, sectionUrl, resolvedRelated, prevArticle, nextArticle } = Astro.props;
+const { Content, headings } = await entry.render();
+
+const toc = headings
+  .filter((h) => h.depth === 2)
+  .map((h) => ({ id: h.slug, text: h.text }));
+---
+
+<ArticleLayout
+  title={`${article.title} — 2027机场榜`}
+  description={article.description}
+  summary={article.summary}
+  author={article.author}
+  publishedAt={article.publishDate}
+  updatedAt={article.updatedDate}
+  source={article.sources.join('；')}
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: sectionTitle, url: sectionUrl },
+    { name: article.title }
+  ]}
+  toc={toc}
+  relatedTopics={[
+    { title: sectionTitle, url: sectionUrl },
+    { title: '机场推荐核心枢纽', url: '/airport-recommendation/' },
+    { title: '23家品牌评测总览', url: '/airport-reviews/' }
+  ]}
+  relatedArticles={resolvedRelated}
+  prevArticle={prevArticle}
+  nextArticle={nextArticle}
+>
+  <div class="mb-5 flex flex-wrap items-center gap-2 text-xs">
+    <span class="rounded-full bg-cyan-50 px-2.5 py-1 font-semibold text-cyan-800 border border-cyan-100">
+      核心词：{article.primaryKeyword}
+    </span>
+    <span class="rounded-full bg-slate-100 px-2.5 py-1 text-slate-600">
+      意图：{article.searchIntent}
+    </span>
+    <span class="rounded-full bg-slate-100 px-2.5 py-1 text-slate-600">
+      正文：{article.wordCount} 字
+    </span>
+  </div>
+
+  <div class="prose-article">
+    <Content />
+  </div>
+</ArticleLayout>

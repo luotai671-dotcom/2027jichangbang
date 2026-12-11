@@ -1,0 +1,152 @@
+@import "tailwindcss";
+@import "./responsive.css";
+
+:root {
+  --brand-primary: #0891b2;
+  --brand-primary-dark: #0e7490;
+  --brand-accent: #d97706;
+  --surface-bg: #f8fafc;
+  --surface-card: #ffffff;
+  --border-subtle: #e2e8f0;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--surface-bg);
+  color: var(--text-main);
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Inter", system-ui, -apple-system, sans-serif;
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+a {
+  color: var(--brand-primary-dark);
+}
+
+.jcb-container {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 768px) {
+  .jcb-container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+.jcb-article-prose {
+  max-width: 76ch;
+}
+
+.jcb-article-prose h2 {
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.jcb-article-prose h3 {
+  margin-top: 1.4rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.jcb-article-prose p {
+  margin-bottom: 1rem;
+  color: #1e293b;
+}
+
+.jcb-article-prose ul,
+.jcb-article-prose ol {
+  margin-bottom: 1rem;
+  padding-left: 1.35rem;
+}
+
+.jcb-article-prose li {
+  margin-bottom: 0.4rem;
+}
+
+/* Dark mode support (explicit html.dark toggle or OS preference unless html.light) */
+html.dark {
+  color-scheme: dark;
+  --surface-bg: #0b1120;
+  --surface-card: #111827;
+  --border-subtle: #1f2937;
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --brand-primary: #22d3ee;
+  --brand-primary-dark: #38bdf8;
+}
+
+html.dark body {
+  background-color: var(--surface-bg);
+  color: var(--text-main);
+}
+
+html.dark header,
+html.dark footer,
+html.dark .bg-white,
+html.dark .bg-white\/95 {
+  background-color: #111827 !important;
+  border-color: #1f2937 !important;
+}
+
+html.dark .bg-slate-50,
+html.dark .bg-slate-50\/70,
+html.dark .bg-slate-100 {
+  background-color: #1e293b !important;
+}
+
+html.dark .text-slate-900,
+html.dark .text-slate-800 {
+  color: #f1f5f9 !important;
+}
+
+html.dark .text-slate-700,
+html.dark .text-slate-600,
+html.dark .jcb-article-prose p,
+html.dark .jcb-article-prose li {
+  color: #cbd5e1 !important;
+}
+
+html.dark .text-slate-500,
+html.dark .text-slate-400 {
+  color: #94a3b8 !important;
+}
+
+html.dark .border-slate-200,
+html.dark .border-slate-100,
+html.dark .border-slate-300 {
+  border-color: #334155 !important;
+}
+
+html.dark .text-cyan-700,
+html.dark .text-cyan-800 {
+  color: #38bdf8 !important;
+}
+
+html.dark .bg-cyan-50,
+html.dark .bg-cyan-50\/50,
+html.dark .bg-cyan-50\/70 {
+  background-color: rgba(8, 145, 178, 0.16) !important;
+  border-color: rgba(34, 211, 238, 0.25) !important;
+}

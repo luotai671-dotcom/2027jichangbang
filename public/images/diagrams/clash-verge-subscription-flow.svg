@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 280" width="880" height="280" role="img" aria-labelledby="cv-title cv-desc">
+  <title id="cv-title">Clash Verge Rev 安装与订阅导入操作流程示意图</title>
+  <desc id="cv-desc">展示从核验开源发布渠道、复制机场订阅地址、导入订阅配置、节点测速到开启系统代理或TUN模式的五步流程。</desc>
+  <rect width="880" height="280" rx="16" fill="#0f172a"/>
+  <text x="28" y="34" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Clash Verge Rev 安装与订阅导入 · 原创操作流程示意图</text>
+  <text x="28" y="54" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">2027机场榜技术制图（流程结构示意，实际界面以软件当前开源版本为准）</text>
+
+  <!-- Step 1 -->
+  <rect x="24" y="80" width="150" height="148" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <rect x="36" y="92" width="44" height="20" rx="6" fill="#0891b2"/>
+  <text x="58" y="106" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="11" font-weight="700">步骤 1</text>
+  <text x="36" y="134" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="13" font-weight="700">核验安装包</text>
+  <text x="36" y="156" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">从官方开源仓库下载</text>
+  <text x="36" y="174" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">对应架构安装版</text>
+  <text x="36" y="196" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="10">Win x64 / macOS</text>
+
+  <path d="M180 154 L196 154" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow-cv)"/>
+
+  <!-- Step 2 -->
+  <rect x="200" y="80" width="150" height="148" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <rect x="212" y="92" width="44" height="20" rx="6" fill="#0891b2"/>
+  <text x="234" y="106" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="11" font-weight="700">步骤 2</text>
+  <text x="212" y="134" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="13" font-weight="700">复制订阅链接</text>
+  <text x="212" y="156" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">在机场面板选择</text>
+  <text x="212" y="174" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">Clash / Mihomo 订阅</text>
+  <text x="212" y="196" fill="#fbbf24" font-family="system-ui, sans-serif" font-size="10">切勿公开泄露含Token链接</text>
+
+  <path d="M356 154 L372 154" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow-cv)"/>
+
+  <!-- Step 3 -->
+  <rect x="376" y="80" width="150" height="148" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <rect x="388" y="92" width="44" height="20" rx="6" fill="#0891b2"/>
+  <text x="410" y="106" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="11" font-weight="700">步骤 3</text>
+  <text x="388" y="134" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="13" font-weight="700">导入配置更新</text>
+  <text x="388" y="156" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">进入「订阅 / Profiles」</text>
+  <text x="388" y="174" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">粘贴 URL 并点击导入</text>
+  <text x="388" y="196" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="10">确认左侧绿色激活标志</text>
+
+  <path d="M532 154 L548 154" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow-cv)"/>
+
+  <!-- Step 4 -->
+  <rect x="552" y="80" width="150" height="148" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <rect x="564" y="92" width="44" height="20" rx="6" fill="#0891b2"/>
+  <text x="586" y="106" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="11" font-weight="700">步骤 4</text>
+  <text x="564" y="134" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Rule模式与选点</text>
+  <text x="564" y="156" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">保持「规则 Rule」模式</text>
+  <text x="564" y="174" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">点击测速图标筛选低延迟</text>
+  <text x="564" y="196" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="10">支持 Mihomo (Meta) 内核</text>
+
+  <path d="M708 154 L724 154" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow-cv)"/>
+
+  <!-- Step 5 -->
+  <rect x="728" y="80" width="128" height="148" rx="12" fill="#0e7490" stroke="#22d3ee" stroke-width="1.5"/>
+  <rect x="740" y="92" width="44" height="20" rx="6" fill="#0f172a"/>
+  <text x="762" y="106" text-anchor="middle" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="11" font-weight="700">步骤 5</text>
+  <text x="740" y="134" fill="#ffffff" font-family="system-ui, sans-serif" font-size="13" font-weight="700">开启代理接管</text>
+  <text x="740" y="156" fill="#e0f2fe" font-family="system-ui, sans-serif" font-size="11">浏览器用「系统代理」</text>
+  <text x="740" y="174" fill="#e0f2fe" font-family="system-ui, sans-serif" font-size="11">终端/游戏开「TUN模式」</text>
+  <text x="740" y="196" fill="#fef08a" font-family="system-ui, sans-serif" font-size="10">两者按需启用勿盲开</text>
+
+  <text x="28" y="256" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">核对要点：如遇更新失败，检查系统时间同步、关闭其他VPN或尝试开启「允许不安全连接/更换DNS」。</text>
+  <defs>
+    <marker id="arrow-cv" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+</svg>

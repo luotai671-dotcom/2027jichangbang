@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "description": "2027机场榜五层内链架构规划：一级专题 -> 二级专题 -> 三级文章 -> 品牌资料 -> 比较工具",
+  "hub_links": [
+    {
+      "from_url": "/",
+      "to_urls": [
+        "/airport-recommendation/",
+        "/airport-ranking/",
+        "/airport-reviews/",
+        "/airport-pricing/",
+        "/airport-network/",
+        "/airport-tutorials/"
+      ],
+      "anchor_strategy": "主导航与首页核心入口直达一级主题枢纽页"
+    },
+    {
+      "from_url": "/airport-recommendation/",
+      "to_urls": [
+        "/airport-recommendation/cheap-airports/",
+        "/airport-recommendation/stable-airports/",
+        "/airport-recommendation/beginners/",
+        "/airport-recommendation/best-value/",
+        "/airport-recommendation/monthly-billing/",
+        "/airport-recommendation/dedicated-line/",
+        "/airport-ranking/2027/",
+        "/airport-reviews/shandianshu/",
+        "/airport-reviews/comparison-23/"
+      ],
+      "anchor_strategy": "核心枢纽页向各场景二级页、年度榜单及主推品牌分流"
+    },
+    {
+      "from_url": "/airport-network/iepl-guide/",
+      "to_urls": [
+        "/airport-network/iepl-vs-iplc/",
+        "/airport-network/what-is-iepl/",
+        "/airport-network/iepl-use-cases/",
+        "/airport-recommendation/dedicated-line/",
+        "/airport-ranking/dedicated/"
+      ],
+      "anchor_strategy": "技术科普页向深度对比与专线推荐商业页传导权重"
+    },
+    {
+      "from_url": "/airport-tutorials/clash/",
+      "to_urls": [
+        "/airport-tutorials/clash-verge-subscription/",
+        "/airport-tutorials/clash-subscription-error-fix/",
+        "/airport-tutorials/windows-proxy-setup/",
+        "/airport-recommendation/beginners/"
+      ],
+      "anchor_strategy": "教程页与新手推荐页双向互链"
+    }
+  ],
+  "brand_entity_links": {
+    "target_hub": "/airport-reviews/",
+    "comparison_tool": "/airport-reviews/comparison-23/",
+    "primary_brand": "/airport-reviews/shandianshu/"
+  }
+}

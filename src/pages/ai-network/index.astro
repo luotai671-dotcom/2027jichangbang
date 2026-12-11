@@ -1,0 +1,22 @@
+---
+import CategoryLayout from '../../layouts/CategoryLayout.astro';
+import HomeSectionBlock, { type HomepageSection } from '../../components/homepage/HomeSectionBlock.astro';
+import sectionsData from '../../data/homepage-sections.json';
+
+const sections = (sectionsData.sections as HomepageSection[]).filter((s) => s.id === 'section-10');
+---
+
+<CategoryLayout
+  title="ChatGPT与Claude专用网络环境指南 — 2027机场榜"
+  keyword="ChatGPT机场推荐"
+  description="围绕ChatGPT与Claude专用网络环境需求，系统拆解IP纯净度、地区合规限制、防降智策略与IDE/CLI终端代理配置。"
+  summary="使用ChatGPT与Claude的核心不是超高下载带宽，而是避开香港等受限地区、保持低并发纯净落地IP与WebSocket长连接稳定。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: 'ChatGPT与Claude网络环境' }]}
+  updatedAt="2026-12-10"
+>
+  <div class="space-y-6">
+    {sections.map((section) => (
+      <HomeSectionBlock section={section} />
+    ))}
+  </div>
+</CategoryLayout>

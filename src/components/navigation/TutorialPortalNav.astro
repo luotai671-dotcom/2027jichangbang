@@ -1,0 +1,649 @@
+---
+import PagefindBox from '../search/PagefindBox.astro';
+import {
+  TUTORIAL_CATEGORIES,
+  CLIENT_GUIDES,
+  TUTORIAL_DEVICE_MATRIX,
+  TUTORIAL_CLIENT_COMPARE,
+  TUTORIAL_ERROR_MATRIX,
+  TUTORIAL_PORTAL_FAQS
+} from '../../data/tutorial-navigation';
+---
+
+<div id="tutorial-portal-top" class="space-y-4">
+  <!-- Breadcrumb -->
+  <nav aria-label="面包屑导航" class="text-xs text-slate-500 flex items-center gap-1.5 flex-wrap">
+    <a href="/" class="hover:text-cyan-700 no-underline">首页</a>
+    <span aria-hidden="true">/</span>
+    <span class="text-slate-700 font-medium">使用教程</span>
+  </nav>
+
+  <!-- Mobile: Horizontal scrollable primary category pills + collapsible directory -->
+  <div class="lg:hidden space-y-3">
+    <div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar" aria-label="教程栏目快捷导航">
+      {TUTORIAL_CATEGORIES.map((cat) => (
+        <a
+          href={`#${cat.id}`}
+          data-tut-pill={cat.id}
+          class="shrink-0 inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 no-underline hover:border-cyan-500 hover:text-cyan-700 transition-colors"
+        >
+          <span class="text-cyan-700 font-semibold">{cat.code}</span>
+          <span>{cat.shortTitle}</span>
+        </a>
+      ))}
+    </div>
+
+    <div class="rounded-xl border border-slate-200 bg-white overflow-hidden">
+      <button
+        type="button"
+        id="tut-mobile-dir-toggle"
+        aria-expanded="false"
+        aria-controls="tut-mobile-dir-panel"
+        class="w-full flex items-center justify-between px-4 py-3 text-sm font-semibold text-slate-900 bg-slate-50 cursor-pointer"
+      >
+        <span>展开完整教程分类目录（10大栏目 / 8大客户端）</span>
+        <span id="tut-mobile-dir-arrow" class="text-cyan-700 text-xs">展开 ▼</span>
+      </button>
+      <div id="tut-mobile-dir-panel" class="hidden border-t border-slate-200 p-3 space-y-2">
+        {TUTORIAL_CATEGORIES.map((cat) => (
+          <details class="group rounded-lg border border-slate-200 bg-slate-50/70">
+            <summary class="flex items-center justify-between px-3 py-2 text-xs font-semibold text-slate-800 cursor-pointer list-none">
+              <span>{cat.code} {cat.title}</span>
+              <span class="text-slate-400 group-open:rotate-180 transition-transform">▾</span>
+            </summary>
+            <ul class="px-3 pb-2.5 pt-1 space-y-1.5 border-t border-slate-200/70">
+              {cat.subTopics.map((sub) => (
+                <li>
+                  <a href={sub.href} class="block text-xs text-slate-700 hover:text-cyan-700 no-underline py-0.5">
+                    · {sub.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <!-- Desktop 3-Column Portal Grid (20% / 60% / 20%) -->
+  <div class="grid grid-cols-1 lg:grid-cols-[1fr_3fr_1fr] gap-5 items-start">
+    <!-- Left Column: Sticky Interactive Directory (~20%) -->
+    <aside
+      aria-label="使用教程分类目录"
+      class="hidden lg:block sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto rounded-2xl border border-slate-200 bg-white p-3.5 shadow-xs space-y-3"
+    >
+      <div class="flex items-center justify-between pb-2 border-b border-slate-200">
+        <span class="text-xs font-bold text-slate-900">教程分类目录</span>
+        <button
+          type="button"
+          id="tut-desktop-toggle-all"
+          class="text-[11px] font-medium text-cyan-700 hover:underline cursor-pointer bg-transparent border-0 p-0"
+        >
+          全部收起
+        </button>
+      </div>
+
+      <nav class="space-y-1.5" id="tut-desktop-dir-nav">
+        {TUTORIAL_CATEGORIES.map((cat, idx) => (
+          <div class="rounded-xl border border-slate-200/80 bg-slate-50/70 overflow-hidden">
+            <div class="flex items-center justify-between">
+              <a
+                href={`#${cat.id}`}
+                data-tut-dir-link={cat.id}
+                class:list={[
+                  'flex-1 flex items-center gap-1.5 px-2.5 py-2 text-xs font-semibold no-underline transition-colors',
+                  idx === 0 ? 'text-cyan-700' : 'text-slate-800 hover:text-cyan-700'
+                ]}
+              >
+                <span class="text-[11px] font-bold text-cyan-700 shrink-0">{cat.code}</span>
+                <span class="truncate">{cat.title}</span>
+              </a>
+              <button
+                type="button"
+                aria-label={`展开或收起 ${cat.title}`}
+                aria-expanded="true"
+                data-tut-dir-toggle={cat.id}
+                class="px-2 py-2 text-[11px] text-slate-500 hover:text-cyan-700 bg-transparent border-0 cursor-pointer shrink-0"
+              >
+                ▾
+              </button>
+            </div>
+            <ul
+              data-tut-dir-list={cat.id}
+              class="px-2.5 pb-2 pt-1 space-y-1 border-t border-slate-200/60"
+            >
+              {cat.subTopics.map((sub) => (
+                <li>
+                  <a
+                    href={sub.href}
+                    class="block rounded px-1.5 py-1 text-[11px] leading-snug text-slate-600 hover:text-cyan-700 hover:bg-cyan-50/70 no-underline transition-colors"
+                  >
+                    {sub.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </nav>
+
+      <div class="pt-2 border-t border-slate-200">
+        <div class="text-[11px] font-bold text-slate-500 mb-1.5">教程正文直达</div>
+        <ul class="space-y-1 text-[11px]">
+          <li><a href="#part-1-workflow" class="block text-slate-700 hover:text-cyan-700 no-underline py-0.5">一、机场使用完整流程</a></li>
+          <li><a href="#part-2-devices" class="block text-slate-700 hover:text-cyan-700 no-underline py-0.5">二、不同设备客户端选择</a></li>
+          <li><a href="#part-3-compare" class="block text-slate-700 hover:text-cyan-700 no-underline py-0.5">三、主流客户端功能区别</a></li>
+          <li><a href="#part-4-subscription" class="block text-slate-700 hover:text-cyan-700 no-underline py-0.5">四、订阅链接使用指南</a></li>
+          <li><a href="#part-5-modes" class="block text-slate-700 hover:text-cyan-700 no-underline py-0.5">五、代理模式使用指南</a></li>
+          <li><a href="#part-6-nodes" class="block text-slate-700 hover:text-cyan-700 no-underline py-0.5">六、节点选择与连接测试</a></li>
+          <li><a href="#part-7-errors" class="block text-slate-700 hover:text-cyan-700 no-underline py-0.5">七、常见错误处理对照表</a></li>
+          <li><a href="#part-8-faq" class="block text-slate-700 hover:text-cyan-700 no-underline py-0.5">八、新手常见问题（15问）</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Middle Column: Tutorial Portal + 8 Client Topics + 10 Categories + 8 Substantive Parts (~60%) -->
+    <div class="min-w-0 space-y-6">
+      <!-- Hero + Intro -->
+      <header class="rounded-2xl border border-slate-200 bg-white p-5 md:p-6 shadow-xs">
+        <div class="inline-flex items-center gap-2 rounded-full bg-cyan-50 border border-cyan-200 px-3 py-1 text-xs font-semibold text-cyan-800 mb-3">
+          <span>使用教程中心</span>
+          <span aria-hidden="true">·</span>
+          <span>10大教程栏目 / 8大客户端专题 / 新手全流程</span>
+        </div>
+        <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight text-slate-900">
+          机场使用教程与客户端配置指南
+        </h1>
+        <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+          从机场订阅获取、客户端安装、节点导入、规则配置到网络故障排查，系统整理主流客户端使用方法，帮助用户完成从零基础到日常使用的全过程。
+        </p>
+      </header>
+
+      <!-- Real Pagefind Full-Site Search -->
+      <PagefindBox />
+
+      <!-- 8 Independent Client Topic Entrances -->
+      <section aria-label="8大客户端独立专题入口" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">主流客户端独立专题</h2>
+            <p class="text-xs text-slate-500 mt-0.5">点击进入对应客户端专题页，查看安装准备、订阅导入、进阶配置与排错指南</p>
+          </div>
+          <a href="#part-3-compare" class="text-xs font-semibold text-cyan-700 hover:underline no-underline">查看功能对比表 ↓</a>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2.5">
+          {CLIENT_GUIDES.map((client) => (
+            <a
+              href={`/airport-tutorials/clients/${client.slug}/`}
+              class="group rounded-xl border border-slate-200 bg-slate-50/70 p-3 no-underline hover:border-cyan-500 hover:bg-cyan-50/50 transition-colors"
+            >
+              <div class="text-sm font-bold text-slate-900 group-hover:text-cyan-700">{client.shortName}</div>
+              <div class="mt-1 text-[11px] text-slate-500 truncate">{client.platforms}</div>
+              <div class="mt-1.5 text-[11px] font-semibold text-cyan-700">进入专题 →</div>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <!-- Quick Filter for 10 Categories -->
+      <section aria-label="10个一级教程导航栏目" class="space-y-4">
+        <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <h2 class="text-lg font-bold text-slate-900">十大教程分类索引</h2>
+            <input
+              id="tut-cat-filter"
+              type="search"
+              placeholder="快速定位教程栏目或关键词（如：小火箭、TUN、v2rayNG、Timeout）"
+              class="sm:w-72 rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-cyan-600 focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <div id="tut-categories-list" class="space-y-4">
+          {TUTORIAL_CATEGORIES.map((cat) => (
+            <article
+              id={cat.id}
+              data-tut-cat-block={cat.id}
+              data-tut-keywords={`${cat.code} ${cat.title} ${cat.description} ${cat.keywords.join(' ')} ${cat.subTopics.map((s) => s.title).join(' ')} ${cat.articles.map((a) => a.title).join(' ')}`}
+              class="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-3"
+            >
+              <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-200/80">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="inline-flex items-center justify-center rounded-lg bg-cyan-50 border border-cyan-200 px-2 py-0.5 text-xs font-bold text-cyan-800">
+                      {cat.code}
+                    </span>
+                    <h3 class="text-base md:text-lg font-bold text-slate-900">{cat.title}</h3>
+                  </div>
+                  <p class="mt-1 text-xs text-slate-600">{cat.description}</p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-2">
+                {cat.subTopics.map((sub) => (
+                  <a
+                    href={sub.href}
+                    class="inline-flex items-center rounded-lg border border-slate-200 bg-slate-50/70 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:border-cyan-500 hover:text-cyan-700 no-underline transition-colors"
+                  >
+                    {sub.title}
+                  </a>
+                ))}
+              </div>
+
+              <div class="pt-2 border-t border-slate-200/70">
+                <div class="text-[11px] font-semibold text-slate-500 mb-1.5">实操教程全文</div>
+                <ul class="space-y-1.5">
+                  {cat.articles.map((art) => (
+                    <li>
+                      <a href={art.href} class="inline-flex items-center gap-2 text-xs text-slate-700 hover:text-cyan-700 no-underline">
+                        <span class="shrink-0 rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-600">{art.tag}</span>
+                        <span class="hover:underline">{art.title}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- 8 SUBSTANTIVE BODY PARTS DIRECTLY ON /airport-tutorials/  -->
+      <!-- ========================================================= -->
+
+      <!-- Part 1: 机场使用完整流程 -->
+      <section id="part-1-workflow" class="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 md:p-6 shadow-xs space-y-4">
+        <h2 class="text-xl font-bold text-slate-900">第一部分：机场使用完整流程（新手从零到连接）</h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          无论选择哪一家机场或哪一款客户端，第一次上手的底层步骤高度一致。按照以下 7 个顺序依次核对，可以避开 90% 的新手配置失误：
+        </p>
+        <ol class="grid grid-cols-1 md:grid-cols-2 gap-3 list-none p-0 m-0">
+          <li class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 text-xs space-y-1">
+            <div class="font-bold text-cyan-800">步骤 1：选择服务商与月付试水</div>
+            <p class="text-slate-600 leading-relaxed">优先查看品牌起步价格、线路类型（IEPL/IPLC/中转）与协议支持（VLESS），首次购买建议选择月付小额套餐验证本地宽带兼容性。</p>
+          </li>
+          <li class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 text-xs space-y-1">
+            <div class="font-bold text-cyan-800">步骤 2：注册账号并保护邮箱</div>
+            <p class="text-slate-600 leading-relaxed">建议使用独立专用邮箱与独立密码注册，避免与常用工作/银行账号撞库；付款前核对套餐流量重置周期与设备数限制。</p>
+          </li>
+          <li class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 text-xs space-y-1">
+            <div class="font-bold text-cyan-800">步骤 3：获取对应格式订阅链接</div>
+            <p class="text-slate-600 leading-relaxed">在机场用户中心复制匹配当前客户端的订阅地址（Clash 用 YAML 订阅，v2rayN/v2rayNG 用 V2Ray 订阅，Shadowrocket 用通用订阅）。</p>
+          </li>
+          <li class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 text-xs space-y-1">
+            <div class="font-bold text-cyan-800">步骤 4：安全下载并安装客户端</div>
+            <p class="text-slate-600 leading-relaxed">桌面端与 Android 从官方开源仓库下载匹配架构的安装包；iOS 通过本人外区 Apple ID 仅在 App Store 内登录下载正版应用。</p>
+          </li>
+          <li class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 text-xs space-y-1">
+            <div class="font-bold text-cyan-800">步骤 5：导入配置并更新节点</div>
+            <p class="text-slate-600 leading-relaxed">将订阅 URL 粘贴进客户端并拉取节点列表，确认节点正常出现且未误选「剩余流量/到期时间」等提示行。</p>
+          </li>
+          <li class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 text-xs space-y-1">
+            <div class="font-bold text-cyan-800">步骤 6：设置规则分流与测速选点</div>
+            <p class="text-slate-600 leading-relaxed">将代理模式保持为「规则（Rule）/ 配置 / 绕过大陆」，执行真连接延迟测试后，挑选延迟低且倍率合理的地区节点。</p>
+          </li>
+        </ol>
+        <div class="rounded-xl border border-cyan-200 bg-cyan-50/70 p-3.5 text-xs text-cyan-900">
+          <strong>步骤 7（开启代理并验证连通）：</strong> 打开系统代理或设备 VPN 总开关，先访问一个国内网站确认速度未受影响（验证分流生效），再打开目标海外网页验证可用性。
+        </div>
+
+        <figure class="pt-2">
+          <img
+            src="/images/diagrams/clash-verge-subscription-flow.svg"
+            alt="桌面端 Clash Verge Rev 安装与订阅导入五步操作流程示意图"
+            width="880"
+            height="280"
+            loading="lazy"
+            class="w-full h-auto rounded-xl border border-slate-200"
+          />
+          <figcaption class="mt-2 text-center text-[11px] text-slate-500">
+            图：桌面端标准导入与连接五步流程示意图（更多客户端示意图见对应专题页）
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- Part 2: 不同设备如何选择客户端 -->
+      <section id="part-2-devices" class="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 md:p-6 shadow-xs space-y-3">
+        <h2 class="text-xl font-bold text-slate-900">第二部分：不同设备如何选择客户端</h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          不同操作系统对网络接管机制（系统代理 vs Network Extension vs Android VpnService）要求不同，建议按终端平台直接匹配对应主力客户端：
+        </p>
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-left text-xs border-collapse min-w-[560px]">
+            <thead class="bg-slate-50 text-slate-700">
+              <tr>
+                <th class="p-3 font-bold border-b border-slate-200">设备平台</th>
+                <th class="p-3 font-bold border-b border-slate-200">推荐主力客户端</th>
+                <th class="p-3 font-bold border-b border-slate-200">常用订阅格式</th>
+                <th class="p-3 font-bold border-b border-slate-200">平台配置注意事项</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              {TUTORIAL_DEVICE_MATRIX.map((row) => (
+                <tr>
+                  <td class="p-3 font-semibold text-slate-900 whitespace-nowrap">{row.platform}</td>
+                  <td class="p-3 text-cyan-700 font-medium">{row.primary}</td>
+                  <td class="p-3 text-slate-600">{row.format}</td>
+                  <td class="p-3 text-slate-600 leading-relaxed">{row.notes}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Part 3: 不同客户端的功能区别 -->
+      <section id="part-3-compare" class="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 md:p-6 shadow-xs space-y-3">
+        <h2 class="text-xl font-bold text-slate-900">第三部分：主流客户端的功能区别</h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          以下基于开源仓库与官方商店公开特性，客观对比六款主流客户端的适用平台、内核引擎、配置风格及适用边界：
+        </p>
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-left text-xs border-collapse min-w-[640px]">
+            <thead class="bg-slate-50 text-slate-700">
+              <tr>
+                <th class="p-3 font-bold border-b border-slate-200">客户端</th>
+                <th class="p-3 font-bold border-b border-slate-200">适用平台</th>
+                <th class="p-3 font-bold border-b border-slate-200">核心/引擎</th>
+                <th class="p-3 font-bold border-b border-slate-200">配置方式</th>
+                <th class="p-3 font-bold border-b border-slate-200">核心特点</th>
+                <th class="p-3 font-bold border-b border-slate-200">主要局限</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              {TUTORIAL_CLIENT_COMPARE.map((c) => (
+                <tr>
+                  <td class="p-3 font-bold text-slate-900 whitespace-nowrap">{c.name}</td>
+                  <td class="p-3 text-slate-600">{c.platforms}</td>
+                  <td class="p-3 text-slate-700">{c.core}</td>
+                  <td class="p-3 text-slate-600">{c.configStyle}</td>
+                  <td class="p-3 text-slate-600 leading-relaxed">{c.strength}</td>
+                  <td class="p-3 text-slate-500 leading-relaxed">{c.limit}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Part 4: 订阅链接使用指南 -->
+      <section id="part-4-subscription" class="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 md:p-6 shadow-xs space-y-3">
+        <h2 class="text-xl font-bold text-slate-900">第四部分：订阅链接使用指南</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-700 leading-relaxed">
+          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-1.5">
+            <h3 class="text-sm font-bold text-slate-900">1. 订阅链接的作用与获取</h3>
+            <p>订阅链接是一个携带个人鉴权 Token 的远程配置 URL。通过它拉取节点后，后续机场更换中转 IP、调整端口或新增地区，只需在软件内点击更新即可自动同步，无需逐条重填服务器参数。</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-1.5">
+            <h3 class="text-sm font-bold text-slate-900">2. 导入方式与格式匹配</h3>
+            <p>导入时务必核对格式：Clash Verge Rev / Mihomo / Stash 使用 Clash YAML；v2rayN / v2rayNG 使用 V2Ray Base64；Shadowrocket 支持扫码、URL 粘贴与 Safari 一键唤醒；Surge 使用专用 `.conf` 托管配置。</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-1.5">
+            <h3 class="text-sm font-bold text-slate-900">3. 自动更新周期设置</h3>
+            <p>建议在桌面或移动端设置为每 24 小时（1440 分钟）自动更新一次。若遇到更新失败，先关闭代理改用本地直连网络拉取，并排查 URL 末尾是否意外多出了空格。</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-1.5">
+            <h3 class="text-sm font-bold text-slate-900">4. 订阅安全与防泄露规范</h3>
+            <p>订阅地址等同于你的机场账户使用凭证，切勿发送至公开群聊、截图展示或在不可信的第三方网页做订阅转换。若怀疑泄露，立即登录机场后台「重置订阅链接」。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Part 5: 代理模式使用指南 -->
+      <section id="part-5-modes" class="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 md:p-6 shadow-xs space-y-3">
+        <h2 class="text-xl font-bold text-slate-900">第五部分：代理模式使用指南（规则 / 全局 / 直连）</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="rounded-xl border border-cyan-200 bg-cyan-50/60 p-4 space-y-1.5">
+            <div class="font-bold text-sm text-cyan-900">规则模式（Rule / 配置）</div>
+            <p class="text-slate-700 leading-relaxed"><strong>日常首选：</strong>根据域名与 IP 规则自动分流——国内网站直连不耗流量、海外服务走选定节点，兼顾国内访问速度与流量节省。</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-1.5">
+            <div class="font-bold text-sm text-slate-900">全局模式（Global / 代理）</div>
+            <p class="text-slate-700 leading-relaxed"><strong>仅用于临时排错：</strong>所有流量（含国内软件与网盘）强制绕行海外节点。长期开启会拖慢国内应用并快速消耗套餐流量。</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-1.5">
+            <div class="font-bold text-sm text-slate-900">直连模式（Direct）</div>
+            <p class="text-slate-700 leading-relaxed"><strong>全部走本地宽带：</strong>相当于暂时旁路所有代理节点，但仍保留客户端接管端口用于局域网或日志排查；不需要代理时直接关闭总开关即可。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Part 6: 节点选择与连接测试 -->
+      <section id="part-6-nodes" class="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 md:p-6 shadow-xs space-y-3">
+        <h2 class="text-xl font-bold text-slate-900">第六部分：节点选择与连接测试方法</h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          节点列表里显示的毫秒数并不是唯一判断标准。真正决定日常体验的是<strong>真连接握手成功率、晚高峰丢包率与流量倍率</strong>：
+        </p>
+        <ul class="space-y-2 text-xs md:text-sm text-slate-700 list-disc pl-5">
+          <li><strong>区分真连接测试与 TCP Ping：</strong>在 v2rayN（`Ctrl+R`）、Clash Verge Rev（URL-Test）和 Shadowrocket（连通性测试）中优先看 HTTP 真连接延迟，避免被仅测入口端口的虚假低 Ping 误导。</li>
+          <li><strong>按使用场景匹配地区：</strong>普通高速浏览优先香港、台湾、日本、新加坡等近距离节点；使用 ChatGPT / Claude 等 AI 服务时，优先选择支持且地区固定的节点（如日本、新加坡或美国，避免用香港节点导致地区拦截）。</li>
+          <li><strong>关注倍率标识与晚高峰对比：</strong>留意节点名称中的 `0.5x`、`1x`、`2x` 等倍率提示；在晚上 20:00–23:30 晚高峰时段实际打开 4K 视频或连续发起 AI 对话，比白天跑分更能检验稳定性。</li>
+        </ul>
+      </section>
+
+      <!-- Part 7: 常见错误处理对照表 -->
+      <section id="part-7-errors" class="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 md:p-6 shadow-xs space-y-3">
+        <h2 class="text-xl font-bold text-slate-900">第七部分：常见错误处理对照表</h2>
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-left text-xs border-collapse min-w-[580px]">
+            <thead class="bg-slate-50 text-slate-700">
+              <tr>
+                <th class="p-3 font-bold border-b border-slate-200">常见故障现象</th>
+                <th class="p-3 font-bold border-b border-slate-200">主要原因</th>
+                <th class="p-3 font-bold border-b border-slate-200">可操作解决步骤</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              {TUTORIAL_ERROR_MATRIX.map((err) => (
+                <tr>
+                  <td class="p-3 font-semibold text-slate-900">{err.symptom}</td>
+                  <td class="p-3 text-slate-600 leading-relaxed">{err.cause}</td>
+                  <td class="p-3 text-cyan-800 leading-relaxed">{err.fix}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Part 8: 新手常见问题 FAQ（15问） -->
+      <section id="part-8-faq" class="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 md:p-6 shadow-xs space-y-3">
+        <h2 class="text-xl font-bold text-slate-900">第八部分：新手常见问题 FAQ（15问详解）</h2>
+        <div class="space-y-2.5">
+          {TUTORIAL_PORTAL_FAQS.map((item) => (
+            <details class="group rounded-xl border border-slate-200 bg-slate-50/70">
+              <summary class="flex items-center justify-between gap-3 px-4 py-3 text-xs md:text-sm font-semibold text-slate-900 cursor-pointer list-none">
+                <span>{item.q}</span>
+                <span class="shrink-0 text-cyan-700 group-open:rotate-180 transition-transform">▾</span>
+              </summary>
+              <div class="px-4 pb-3.5 pt-1 text-xs md:text-sm text-slate-600 leading-relaxed border-t border-slate-200/70">
+                {item.a}
+              </div>
+            </details>
+          ))}
+        </div>
+      </section>
+    </div>
+
+    <!-- Right Column: Quick Navigation (~20%) -->
+    <aside aria-label="教程右侧快速入口" class="space-y-4 lg:sticky lg:top-20">
+      <!-- 热门教程 -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+        <h2 class="text-sm font-bold text-slate-900 pb-2 border-b border-slate-200">热门实操教程</h2>
+        <ul class="mt-2.5 space-y-2 text-xs">
+          <li><a href="/airport-tutorials/clash-verge-subscription/" class="block text-slate-700 hover:text-cyan-700 no-underline leading-snug">Clash Verge Rev 安装与订阅导入</a></li>
+          <li><a href="/airport-tutorials/shadowrocket-add-subscription/" class="block text-slate-700 hover:text-cyan-700 no-underline leading-snug">Shadowrocket 小火箭添加订阅</a></li>
+          <li><a href="/airport-tutorials/v2rayn-subscription-setup/" class="block text-slate-700 hover:text-cyan-700 no-underline leading-snug">v2rayN Windows 代理配置</a></li>
+          <li><a href="/airport-tutorials/v2rayng-setup-and-routing/" class="block text-slate-700 hover:text-cyan-700 no-underline leading-snug">v2rayNG Android 分应用代理</a></li>
+          <li><a href="/airport-tutorials/sing-box-config-and-rules/" class="block text-slate-700 hover:text-cyan-700 no-underline leading-snug">sing-box JSON 与 rule_set 解析</a></li>
+        </ul>
+      </div>
+
+      <!-- 8大客户端专题 -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+        <h2 class="text-sm font-bold text-slate-900 pb-2 border-b border-slate-200">8大客户端专题</h2>
+        <div class="mt-2.5 flex flex-wrap gap-1.5">
+          {CLIENT_GUIDES.map((c) => (
+            <a
+              href={`/airport-tutorials/clients/${c.slug}/`}
+              class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-medium text-slate-700 hover:border-cyan-500 hover:text-cyan-700 no-underline"
+            >
+              {c.shortName}
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <!-- 常见故障快速入口 -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+        <h2 class="text-sm font-bold text-slate-900 pb-2 border-b border-slate-200">常见故障排查中心</h2>
+        <ul class="mt-2.5 space-y-2 text-xs">
+          <li><a href="/airport-tutorials/subscription-update-failed-fix/" class="block text-cyan-700 hover:underline no-underline">→ 订阅更新失败五步排查</a></li>
+          <li><a href="/airport-tutorials/node-timeout-system-time-fix/" class="block text-cyan-700 hover:underline no-underline">→ 节点全 Timeout 超时排查</a></li>
+          <li><a href="/airport-tutorials/proxy-port-conflict-and-dns-fix/" class="block text-cyan-700 hover:underline no-underline">→ 关掉软件后断网修复</a></li>
+          <li><a href="/airport-tutorials/shadowrocket-apple-id-safety/" class="block text-cyan-700 hover:underline no-underline">→ 外区 Apple ID 防锁机规范</a></li>
+        </ul>
+      </div>
+
+      <!-- 相关推荐入口 -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+        <h2 class="text-sm font-bold text-slate-900 pb-2 border-b border-slate-200">机场选型与测速参考</h2>
+        <ul class="mt-2.5 space-y-2 text-xs">
+          <li><a href="/airport-recommendation/" class="block text-slate-700 hover:text-cyan-700 no-underline">2027 机场推荐核心指南</a></li>
+          <li><a href="/airport-ranking/" class="block text-slate-700 hover:text-cyan-700 no-underline">23 家机场品牌完整排行榜</a></li>
+          <li><a href="/airport-reviews/shandianshu/" class="block text-cyan-700 font-semibold hover:underline no-underline">闪电鼠（#1 主推品牌）评测</a></li>
+          <li><a href="/airport-network/" class="block text-slate-700 hover:text-cyan-700 no-underline">机场线路技术知识导航</a></li>
+        </ul>
+      </div>
+
+      <!-- 返回顶部 -->
+      <button
+        type="button"
+        id="tut-back-to-top"
+        class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 hover:border-cyan-500 hover:text-cyan-700 cursor-pointer shadow-xs transition-colors"
+      >
+        ↑ 返回顶部
+      </button>
+    </aside>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    // 1. Mobile directory toggle
+    var mobileToggle = document.getElementById('tut-mobile-dir-toggle');
+    var mobilePanel = document.getElementById('tut-mobile-dir-panel');
+    var mobileArrow = document.getElementById('tut-mobile-dir-arrow');
+    if (mobileToggle && mobilePanel) {
+      mobileToggle.addEventListener('click', function () {
+        var isHidden = mobilePanel.classList.contains('hidden');
+        mobilePanel.classList.toggle('hidden', !isHidden);
+        mobileToggle.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        if (mobileArrow) mobileArrow.textContent = isHidden ? '收起 ▲' : '展开 ▼';
+      });
+    }
+
+    // 2. Desktop directory expand / collapse per category + toggle all
+    var toggleButtons = document.querySelectorAll('[data-tut-dir-toggle]');
+    var toggleAllBtn = document.getElementById('tut-desktop-toggle-all');
+
+    function setGroupExpanded(catId, expanded) {
+      var list = document.querySelector('[data-tut-dir-list="' + catId + '"]');
+      var btn = document.querySelector('[data-tut-dir-toggle="' + catId + '"]');
+      if (!list || !btn) return;
+      list.classList.toggle('hidden', !expanded);
+      btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      btn.textContent = expanded ? '▾' : '▸';
+    }
+
+    toggleButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var catId = btn.getAttribute('data-tut-dir-toggle');
+        var expanded = btn.getAttribute('aria-expanded') === 'true';
+        setGroupExpanded(catId, !expanded);
+      });
+    });
+
+    if (toggleAllBtn) {
+      var allExpanded = true;
+      toggleAllBtn.addEventListener('click', function () {
+        allExpanded = !allExpanded;
+        toggleButtons.forEach(function (btn) {
+          setGroupExpanded(btn.getAttribute('data-tut-dir-toggle'), allExpanded);
+        });
+        toggleAllBtn.textContent = allExpanded ? '全部收起' : '全部展开';
+      });
+    }
+
+    // 3. Active category highlighting on click & scroll
+    var dirLinks = document.querySelectorAll('[data-tut-dir-link]');
+    var mobilePills = document.querySelectorAll('[data-tut-pill]');
+    var catBlocks = document.querySelectorAll('[data-tut-cat-block]');
+
+    function highlightCategory(activeId) {
+      dirLinks.forEach(function (link) {
+        var active = link.getAttribute('data-tut-dir-link') === activeId;
+        link.classList.toggle('text-cyan-700', active);
+        link.classList.toggle('text-slate-800', !active);
+      });
+      mobilePills.forEach(function (pill) {
+        var active = pill.getAttribute('data-tut-pill') === activeId;
+        pill.classList.toggle('border-cyan-600', active);
+        pill.classList.toggle('bg-cyan-50', active);
+      });
+    }
+
+    dirLinks.forEach(function (link) {
+      link.addEventListener('click', function () {
+        var id = link.getAttribute('data-tut-dir-link');
+        if (id) {
+          highlightCategory(id);
+          setGroupExpanded(id, true);
+        }
+      });
+    });
+
+    if ('IntersectionObserver' in window && catBlocks.length > 0) {
+      var observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var id = entry.target.getAttribute('data-tut-cat-block');
+              if (id) highlightCategory(id);
+            }
+          });
+        },
+        { rootMargin: '-20% 0px -65% 0px', threshold: 0.01 }
+      );
+      catBlocks.forEach(function (block) {
+        observer.observe(block);
+      });
+    }
+
+    // 4. Instant category filter
+    var catFilterInput = document.getElementById('tut-cat-filter');
+    if (catFilterInput) {
+      catFilterInput.addEventListener('input', function () {
+        var q = catFilterInput.value.trim().toLowerCase();
+        catBlocks.forEach(function (block) {
+          if (!q) {
+            block.classList.remove('hidden');
+            return;
+          }
+          var text = (block.getAttribute('data-tut-keywords') || '').toLowerCase();
+          block.classList.toggle('hidden', text.indexOf(q) === -1);
+        });
+      });
+    }
+
+    // 5. Back to top
+    var backToTopBtn = document.getElementById('tut-back-to-top');
+    if (backToTopBtn) {
+      backToTopBtn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+  })();
+</script>

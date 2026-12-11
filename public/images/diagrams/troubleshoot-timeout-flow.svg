@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 300" width="860" height="300" role="img" aria-label="机场连接失败与节点Timeout四步排查流程图">
+  <rect width="860" height="300" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="430" y="34" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#0f172a">节点超时 / 订阅失败 四步快速排查流程</text>
+  <rect x="28" y="70" width="180" height="110" rx="12" fill="#ffffff" stroke="#0891b2" stroke-width="1.5"/>
+  <text x="118" y="98" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0e7490">步骤1：核对系统时间</text>
+  <text x="118" y="122" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#334155">开启系统自动校时</text>
+  <text x="118" y="142" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#334155">误差超过30秒会导致</text>
+  <text x="118" y="160" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#334155">TLS/VLESS握手超时</text>
+  <line x1="208" y1="125" x2="233" y2="125" stroke="#64748b" stroke-width="2"/>
+  <rect x="235" y="70" width="180" height="110" rx="12" fill="#ffffff" stroke="#0891b2" stroke-width="1.5"/>
+  <text x="325" y="98" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0e7490">步骤2：查端口与冲突</text>
+  <text x="325" y="122" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#334155">确认仅运行一个代理</text>
+  <text x="325" y="142" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#334155">关闭浏览器代理扩展</text>
+  <text x="325" y="160" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#334155">确认7890/10808未占</text>
+  <line x1="415" y1="125" x2="440" y2="125" stroke="#64748b" stroke-width="2"/>
+  <rect x="442" y="70" width="180" height="110" rx="12" fill="#ffffff" stroke="#0891b2" stroke-width="1.5"/>
+  <text x="532" y="98" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0e7490">步骤3：升级并更新</text>
+  <text x="532" y="122" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#334155">升级Mihomo/Xray内核</text>
+  <text x="532" y="142" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#334155">面板核对剩余流量</text>
+  <text x="532" y="160" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#334155">切换备用订阅域名刷新</text>
+  <line x1="622" y1="125" x2="647" y2="125" stroke="#64748b" stroke-width="2"/>
+  <rect x="649" y="70" width="180" height="110" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="739" y="98" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#92400e">步骤4：切节点或备用</text>
+  <text x="739" y="122" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#334155">切Wi-Fi与5G交叉测</text>
+  <text x="739" y="142" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#334155">换香港/日本/新加坡节点</text>
+  <text x="739" y="160" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#334155">必要时启用备用月付</text>
+  <text x="430" y="232" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#475569">提示：异常退出若导致浏览器断网，请重新打开客户端开关一次「系统代理」或到系统网络设置手动关闭代理。</text>
+  <text x="430" y="272" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#64748b">来源：2027机场榜原创排错指南</text>
+</svg>

@@ -1,0 +1,215 @@
+---
+import CategoryLayout from '../../layouts/CategoryLayout.astro';
+import HomeSectionBlock, { type HomepageSection } from '../../components/homepage/HomeSectionBlock.astro';
+import sectionsData from '../../data/homepage-sections.json';
+import servicesData from '../../data/services.json';
+import type { ServiceItem } from '../../components/brand/BrandCard.astro';
+
+const sections = (sectionsData.sections as HomepageSection[]).filter((s) => s.order === 8 || s.order === 9);
+const services = [...(servicesData.services as ServiceItem[])].sort((a, b) => a.displayOrder - b.displayOrder);
+
+const lowTier = services.filter((s) => s.priceFrom <= 10);
+const midTier = services.filter((s) => s.priceFrom > 10 && s.priceFrom <= 18);
+const highTier = services.filter((s) => s.priceFrom > 18);
+const couponCount = services.filter((s) => Boolean(s.discountCode)).length;
+---
+
+<CategoryLayout
+  title="机场价格与套餐对比 — 月付、季付、年付及每GB真实成本核算"
+  keyword="机场价格"
+  description="深度拆解2027年机场8元至30元起步月付价格结构、流量倍率扣费规则、设备并发限制、不限时按量包与优惠码续费差异，附每GB真实成本计算工具。"
+  summary="评估机场价格不能只看表面月付起价，必须结合「实际月付金额 ÷（标称流量 ÷ 主力节点倍率）」计算真实每GB成本，并把首单优惠与次月原价续费区分开。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '机场价格与套餐对比' }]}
+  updatedAt="2026-12-10"
+>
+  <section class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 shadow-sm mb-6">
+    <h2 class="mt-0 text-xl font-bold text-slate-900">一、机场每GB真实使用成本计算公式与互动演算</h2>
+    <p class="text-sm leading-relaxed text-slate-600">
+      很多套餐看似便宜，但若主力节点采用 2 倍或 3 倍流量倍率，实际可用流量会大幅缩水。通用核算公式为：
+      <strong>实际可用流量 = 标称流量 ÷ 主力节点倍率</strong>，<strong>每GB真实成本 = 折后实付价格 ÷ 实际可用流量</strong>。
+      例如：假设某套餐每月 20 元、标称 100GB、1 倍率节点下每 GB 成本为 <code>20 ÷ 100 = 0.20 元/GB</code>；若主力使用 2 倍率节点，实际仅传输 50GB，折合每 GB 成本升至 <code>0.40 元/GB</code>。
+    </p>
+    <p class="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-3">
+      <strong>计费口径声明：</strong>不同机场服务商对流量倍率、重置周期（自然月 1 号 vs 购买日周期）及双向计费的规则可能存在差异，以下计算器仅用于示例演算，实际计费请以各品牌官网条款为准。
+    </p>
+
+    <div class="mt-4 grid grid-cols-1 gap-4 rounded-xl border border-cyan-200 bg-cyan-50/40 p-4 sm:grid-cols-2 lg:grid-cols-4">
+      <label class="block text-xs font-semibold text-slate-700">
+        套餐标价（元）
+        <input id="calc-price" type="number" min="1" step="1" value="20" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900" />
+      </label>
+      <label class="block text-xs font-semibold text-slate-700">
+        标称流量（GB）
+        <input id="calc-gb" type="number" min="1" step="10" value="100" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900" />
+      </label>
+      <label class="block text-xs font-semibold text-slate-700">
+        主力节点倍率
+        <select id="calc-mult" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900">
+          <option value="0.5">0.5x（低倍率省流）</option>
+          <option value="1" selected>1.0x（标准倍率）</option>
+          <option value="1.5">1.5x（中倍率）</option>
+          <option value="2">2.0x（双倍消耗）</option>
+          <option value="3">3.0x（高倍率稀缺线）</option>
+        </select>
+      </label>
+      <label class="block text-xs font-semibold text-slate-700">
+        优惠折扣（如 88 折填 88）
+        <input id="calc-disc" type="number" min="10" max="100" step="1" value="100" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900" />
+      </label>
+    </div>
+
+    <div id="calc-result" class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3 text-center">
+      <div class="rounded-xl border border-slate-200 bg-slate-50 p-3">
+        <div class="text-xs text-slate-500">折后实付金额</div>
+        <div id="res-paid" class="mt-1 text-lg font-extrabold text-slate-900">¥20.00</div>
+      </div>
+      <div class="rounded-xl border border-slate-200 bg-slate-50 p-3">
+        <div class="text-xs text-slate-500">按倍率折算实际可用流量</div>
+        <div id="res-usable" class="mt-1 text-lg font-extrabold text-cyan-700">100.0 GB</div>
+      </div>
+      <div class="rounded-xl border border-slate-200 bg-slate-50 p-3">
+        <div class="text-xs text-slate-500">每 GB 真实使用成本</div>
+        <div id="res-pergb" class="mt-1 text-lg font-extrabold text-amber-700">¥0.200 / GB</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 shadow-sm mb-6">
+    <h2 class="mt-0 text-xl font-bold text-slate-900">二、8元至30元起步价位带与周期成本对比</h2>
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-3 mt-4">
+      <div class="rounded-xl border border-cyan-100 bg-cyan-50/40 p-4">
+        <h3 class="mt-0 text-sm font-bold text-slate-900">入门试水档：¥8–¥10/月（{lowTier.length} 家）</h3>
+        <p class="mt-1 mb-0 text-xs leading-relaxed text-slate-600">
+          代表品牌：{lowTier.map((b) => `${b.name}(¥${b.priceFrom})`).join('、')}。适合科研文献检索、轻量 AI 对话与备用订阅；需核实入门档流量配额与并发设备数上限。
+        </p>
+      </div>
+      <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+        <h3 class="mt-0 text-sm font-bold text-slate-900">均衡中档：¥15–¥18/月（{midTier.length} 家）</h3>
+        <p class="mt-1 mb-0 text-xs leading-relaxed text-slate-600">
+          代表品牌：{midTier.map((b) => `${b.name}(¥${b.priceFrom})`).join('、')}。覆盖 IEPL 与 IPLC 两种专线架构，兼顾常规办公流量与月付试错灵活性。
+        </p>
+      </div>
+      <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+        <h3 class="mt-0 text-sm font-bold text-slate-900">中高专线档：¥20–¥30/月（{highTier.length} 家）</h3>
+        <p class="mt-1 mb-0 text-xs leading-relaxed text-slate-600">
+          代表品牌：{highTier.map((b) => `${b.name}(¥${b.priceFrom})`).join('、')}。多标注 IPLC 专线，下单前应重点核实起步月流量配额与循环续费政策。
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-5 jcb-table-wrap rounded-xl border border-slate-200">
+      <table class="jcb-table w-full text-left text-xs sm:text-sm">
+        <thead class="bg-slate-100 text-slate-700">
+          <tr>
+            <th class="p-3">付费方式</th>
+            <th class="p-3">资金占用与灵活性</th>
+            <th class="p-3">主要适用场景</th>
+            <th class="p-3">关键风险提示</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-200">
+          <tr>
+            <td class="p-3 font-semibold">包月月付</td>
+            <td class="p-3">单笔支出仅 8-30 元，随时可换</td>
+            <td class="p-3">新用户试水、日常稳定使用</td>
+            <td class="p-3">部分品牌月付不享长周期折扣</td>
+          </tr>
+          <tr>
+            <td class="p-3 font-semibold">季付 / 年付</td>
+            <td class="p-3">预付 3-12 个月，常见 8-9 折</td>
+            <td class="p-3">已连续月付稳定 3 个月以上老用户</td>
+            <td class="p-3">存在跑路、线路降级与不退费风险</td>
+          </tr>
+          <tr>
+            <td class="p-3 font-semibold">不限时按量包</td>
+            <td class="p-3">按总 GB 购买，用完为止</td>
+            <td class="p-3">极低频应急备用或阶段性突发</td>
+            <td class="p-3">单 GB 标价通常高于同级包月套餐</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 shadow-sm mb-6">
+    <h2 class="mt-0 text-xl font-bold text-slate-900">三、23家收录品牌起步价格与优惠码总表（读取 services.json）</h2>
+    <p class="text-xs text-slate-500">
+      当前全库 {services.length} 家品牌中共有 {couponCount} 家披露优惠码，其余 {services.length - couponCount} 家如实标为「暂无提供」。本站部分链接含商业推广，通过链接注册可能为本站带来佣金。
+    </p>
+    <div class="mt-3 jcb-table-wrap rounded-xl border border-slate-200">
+      <table class="jcb-table w-full text-left text-xs sm:text-sm">
+        <thead class="bg-slate-100 text-slate-700">
+          <tr>
+            <th class="p-2.5">展示位</th>
+            <th class="p-2.5">品牌名称</th>
+            <th class="p-2.5">起步价</th>
+            <th class="p-2.5">优惠码</th>
+            <th class="p-2.5">线路资料</th>
+            <th class="p-2.5">操作入口</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-200">
+          {services.map((s) => (
+            <tr>
+              <td class="p-2.5 font-semibold">#{s.rank}</td>
+              <td class="p-2.5 font-bold text-slate-900">{s.name}</td>
+              <td class="p-2.5">¥{s.priceFrom}/{s.billingPeriod}</td>
+              <td class="p-2.5"><code>{s.discountCode ?? '暂无提供'}</code></td>
+              <td class="p-2.5">{s.lineTypes.length ? s.lineTypes.join(' / ') : '待核实'}</td>
+              <td class="p-2.5 space-x-2">
+                <a href={`/airport-reviews/${s.slug}/`} class="text-cyan-700 hover:underline">资料评测</a>
+                <a href={`/go.html?id=${s.slug}`} target="_blank" rel="nofollow sponsored noopener noreferrer" class="text-amber-700 hover:underline">官网</a>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="space-y-6 mb-6">
+    {sections.map((section) => <HomeSectionBlock section={section} />)}
+  </div>
+
+  <section class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 shadow-sm">
+    <h2 class="mt-0 text-xl font-bold text-slate-900">四、续费前必查五项清单与常见 FAQ</h2>
+    <ol class="pl-5 text-xs sm:text-sm leading-relaxed text-slate-700 space-y-1.5">
+      <li>核对上月面板剩余流量与每日扣费记录，确认是否因误连高倍率节点导致流量提前见底。</li>
+      <li>核对首单优惠码是否支持续费同享，避免次月按原价自动/手动续费超出预算。</li>
+      <li>确认套餐允许的同时在线设备或 IP 数是否符合当前手机、电脑与路由器的实际使用习惯。</li>
+      <li>检查主力品牌最近两周晚高峰稳定性，若出现下滑应及时在同预算带更换备选月付品牌。</li>
+      <li>重要用途切忌提前囤积大额余额或购买超过半年以上的超长周期套餐。</li>
+    </ol>
+    <p class="mt-4 mb-0 text-xs text-slate-500">
+      延伸阅读：<a href="/airport-pricing/monthly-vs-annual/" class="text-cyan-700 hover:underline">机场月付和年付哪个更合适？</a> ｜ <a href="/airport-pricing/effective-cost-calculation/" class="text-cyan-700 hover:underline">如何计算机场实际使用成本？</a> ｜ <a href="/airport-pricing/coupons/" class="text-cyan-700 hover:underline">23家品牌优惠码核实指南</a>
+    </p>
+  </section>
+</CategoryLayout>
+
+<script>
+  const pEl = document.getElementById('calc-price') as HTMLInputElement | null;
+  const gEl = document.getElementById('calc-gb') as HTMLInputElement | null;
+  const mEl = document.getElementById('calc-mult') as HTMLSelectElement | null;
+  const dEl = document.getElementById('calc-disc') as HTMLInputElement | null;
+  const paidOut = document.getElementById('res-paid');
+  const usableOut = document.getElementById('res-usable');
+  const perGbOut = document.getElementById('res-pergb');
+
+  const updateCalc = () => {
+    const price = Math.max(1, Number(pEl?.value || 20));
+    const gb = Math.max(1, Number(gEl?.value || 100));
+    const mult = Math.max(0.1, Number(mEl?.value || 1));
+    const disc = Math.min(100, Math.max(10, Number(dEl?.value || 100)));
+
+    const paid = price * (disc / 100);
+    const usable = gb / mult;
+    const perGb = paid / usable;
+
+    if (paidOut) paidOut.textContent = `¥${paid.toFixed(2)}`;
+    if (usableOut) usableOut.textContent = `${usable.toFixed(1)} GB`;
+    if (perGbOut) perGbOut.textContent = `¥${perGb.toFixed(3)} / GB`;
+  };
+
+  [pEl, gEl, mEl, dEl].forEach((el) => el?.addEventListener('input', updateCalc));
+  updateCalc();
+</script>

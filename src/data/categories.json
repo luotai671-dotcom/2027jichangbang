@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0.0",
+  "total_categories": 10,
+  "categories": [
+    { "id": "airport-recommendation", "name": "机场推荐", "url": "/airport-recommendation/", "description": "全站核心选型枢纽：筛选标准、场景匹配与月付风险控制。", "keyword": "机场推荐" },
+    { "id": "airport-ranking", "name": "机场排行榜", "url": "/airport-ranking/", "description": "2027年度机场商业展示榜与多维度参数对比。", "keyword": "机场排行榜" },
+    { "id": "airport-reviews", "name": "机场评测", "url": "/airport-reviews/", "description": "23家机场品牌独立资料型评测档案与横向对比。", "keyword": "机场评测" },
+    { "id": "airport-pricing", "name": "机场价格", "url": "/airport-pricing/", "description": "月付、年付、流量倍率与实际每GB使用成本拆解。", "keyword": "机场价格" },
+    { "id": "airport-network", "name": "机场线路", "url": "/airport-network/", "description": "IEPL、IPLC、BGP中转、直连与原生IP技术科普。", "keyword": "机场线路" },
+    { "id": "airport-speed-test", "name": "机场测速", "url": "/airport-speed-test/", "description": "真连接延迟、晚高峰稳定性与MTR丢包率测试方法。", "keyword": "机场测速" },
+    { "id": "airport-tutorials", "name": "机场使用教程", "url": "/airport-tutorials/", "description": "Clash Verge Rev、Mihomo、Shadowrocket、v2rayN与sing-box配置指南。", "keyword": "机场使用教程" },
+    { "id": "airport-knowledge", "name": "机场知识百科", "url": "/airport-knowledge/", "description": "VLESS、Trojan、Shadowsocks、Hysteria 2协议与网络术语。", "keyword": "机场知识百科" },
+    { "id": "airport-risk-guide", "name": "机场避坑", "url": "/airport-risk-guide/", "description": "防跑路识别、免费机场风险、隐私保护与断网排查。", "keyword": "机场避坑" },
+    { "id": "vpn-guide", "name": "VPN推荐", "url": "/vpn-guide/", "description": "传统商业VPN与机场节点的差异对比及设备使用指南。", "keyword": "VPN推荐" }
+  ]
+}

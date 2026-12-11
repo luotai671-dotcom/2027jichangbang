@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PagefindBox from '../components/search/PagefindBox.astro';
+---
+
+<BaseLayout
+  title="页面未找到 (404) — 2027机场榜"
+  description="您访问的页面不存在，请使用站内检索或返回机场推荐首页。"
+  type="website"
+>
+  <section class="rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
+    <span class="inline-flex rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-600">404</span>
+    <h1 class="mt-3 mb-2 text-2xl font-extrabold text-slate-900">页面未找到</h1>
+    <p class="mx-auto max-w-lg text-sm text-slate-600">
+      抱歉，您访问的路径不存在。您可以通过下方检索框查找内容，或返回首页与核心专题。
+    </p>
+    <div class="mx-auto mt-6 max-w-xl text-left">
+      <PagefindBox />
+    </div>
+    <div class="mt-6 flex flex-wrap justify-center gap-3">
+      <a href="/" class="jcb-btn-primary">返回首页</a>
+      <a href="/airport-recommendation/" class="jcb-btn-outline">进入机场推荐</a>
+    </div>
+  </section>
+</BaseLayout>

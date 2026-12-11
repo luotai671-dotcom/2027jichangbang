@@ -1,0 +1,159 @@
+---
+import servicesData from '../../data/services.json';
+import summariesData from '../../data/brand-summaries.json';
+import BrandCard, { type ServiceItem } from './BrandCard.astro';
+
+const summaries = summariesData.summaries as Record<string, string>;
+const orderedServices = [...(servicesData.services as ServiceItem[])].sort(
+  (a, b) => a.displayOrder - b.displayOrder
+);
+
+const featured = orderedServices.find((s) => s.isFeatured) ?? orderedServices[0];
+const top7 = orderedServices.filter((s) => s.rank >= 1 && s.rank <= 7);
+const rest16 = orderedServices.filter((s) => s.rank >= 8 && s.rank <= 23);
+---
+
+<section aria-labelledby="featured-brand-heading" class="mt-8">
+  <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+    <h2 id="featured-brand-heading" class="m-0 text-xl font-bold text-slate-900">
+      主推品牌重点推荐：{featured.name}（#1）
+    </h2>
+    <span class="text-xs text-slate-500">固定商业展示位 #1 · 非客观实测排名</span>
+  </div>
+
+  <div class="rounded-2xl border-2 border-amber-300 bg-gradient-to-br from-amber-50/70 to-white p-5 shadow-sm">
+    <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+      <div class="max-w-2xl">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="rounded-md bg-amber-500 px-2.5 py-0.5 text-xs font-bold text-white">主推 #1</span>
+          <h3 class="m-0 text-xl font-bold text-slate-900">{featured.name}</h3>
+          <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700">
+            {featured.reviewType} · {featured.reviewStatus}
+          </span>
+        </div>
+        <p class="mt-2 text-sm leading-relaxed text-slate-700">
+          {summaries[featured.slug]}
+        </p>
+        <div class="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-slate-600">
+          <span><strong>起步价：</strong>¥{featured.priceFrom}/{featured.billingPeriod}</span>
+          <span><strong>线路：</strong>{featured.lineTypes.join(' / ')}</span>
+          <span><strong>协议：</strong>{featured.protocols.join(' / ')}</span>
+          <span><strong>优惠码：</strong><code>{featured.discountCode ?? '暂无提供'}</code></span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2.5 shrink-0">
+        <a href={`/airport-reviews/${featured.slug}/`} class="jcb-btn-outline">
+          查看完整测评
+        </a>
+        <a
+          href={`/go.html?id=${featured.slug}`}
+          target="_blank"
+          rel="nofollow sponsored noopener noreferrer"
+          class="jcb-btn-primary"
+        >
+          前往 {featured.name} 官网
+        </a>
+      </div>
+    </div>
+    <p class="mt-3 mb-0 text-xs text-slate-500">
+      商业合作披露：本站部分链接含商业推广，通过链接注册可能为本站带来佣金。
+    </p>
+  </div>
+</section>
+
+<section aria-labelledby="ranking-23-heading" class="mt-10">
+  <div class="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between mb-4">
+    <div>
+      <h2 id="ranking-23-heading" class="m-0 text-xl font-bold text-slate-900">
+        2027机场推荐排行榜（全部 23 家固定展示）
+      </h2>
+      <p class="mt-1 mb-0 text-xs text-slate-600">
+        {servicesData.ranking_disclosure} 本站部分链接含商业推广，通过链接注册可能为本站带来佣金。
+      </p>
+    </div>
+    <a href="/airport-reviews/comparison-23/" class="text-sm font-semibold text-cyan-700 whitespace-nowrap no-underline hover:underline">
+      查看23家对比矩阵 →
+    </a>
+  </div>
+
+  <h3 class="mt-5 mb-3 text-base font-bold text-slate-800">第 1 名至第 7 名重点展示区</h3>
+  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+    {top7.map((service) => (
+      <BrandCard service={service} summary={summaries[service.slug] ?? '资料核实中'} />
+    ))}
+  </div>
+
+  <h3 class="mt-8 mb-3 text-base font-bold text-slate-800">第 8 名至第 23 名完整展示区</h3>
+  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+    {rest16.map((service) => (
+      <BrandCard service={service} summary={summaries[service.slug] ?? '资料核实中'} />
+    ))}
+  </div>
+
+  <h3 class="mt-10 mb-3 text-base font-bold text-slate-800">23 家品牌核心参数横向对比表</h3>
+
+  {/* 桌面与平板端：完整横向滚动保护表格，表头与品牌名禁止竖排 */}
+  <div class="hidden md:block rounded-xl border border-slate-200 bg-white shadow-sm jcb-table-scroll">
+    <table class="text-sm">
+      <thead class="bg-slate-50 text-xs font-semibold text-slate-700 border-b border-slate-200">
+        <tr>
+          <th>展示位</th>
+          <th>品牌名称</th>
+          <th>起步价格</th>
+          <th>线路资料</th>
+          <th>协议</th>
+          <th>优惠码</th>
+          <th>独立测评摘要</th>
+          <th>操作入口</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100 text-xs">
+        {orderedServices.map((s) => (
+          <tr class="hover:bg-slate-50/70">
+            <td class="font-bold text-slate-900">#{s.rank}</td>
+            <td class="font-bold text-slate-900 jcb-no-vertical-text">
+              {s.name}
+              {s.isFeatured && <span class="ml-1.5 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] text-amber-800">主推</span>}
+            </td>
+            <td class="font-semibold text-slate-900">¥{s.priceFrom}/{s.billingPeriod}</td>
+            <td class="text-slate-700">{s.lineTypes.length ? s.lineTypes.join(' / ') : '待核实'}</td>
+            <td class="text-slate-700">{s.protocols.join(' / ')}</td>
+            <td><code class="rounded bg-slate-100 px-1.5 py-0.5">{s.discountCode ?? '暂无提供'}</code></td>
+            <td class="jcb-summary-cell text-slate-600">{summaries[s.slug]}</td>
+            <td>
+              <div class="flex items-center gap-2">
+                <a href={`/airport-reviews/${s.slug}/`} class="font-semibold text-cyan-700 no-underline hover:underline whitespace-nowrap">测评</a>
+                <a href={`/go.html?id=${s.slug}`} target="_blank" rel="nofollow sponsored noopener noreferrer" class="rounded bg-cyan-600 px-2.5 py-1 text-white no-underline hover:bg-cyan-700 whitespace-nowrap">官网</a>
+              </div>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  {/* 手机端：禁止强行压缩多列表格，自动转为单列对比卡片 */}
+  <div class="space-y-3 md:hidden">
+    {orderedServices.map((s) => (
+      <div class="rounded-xl border border-slate-200 bg-white p-3.5 shadow-sm">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="rounded bg-slate-900 px-1.5 py-0.5 text-xs font-bold text-white">#{s.rank}</span>
+            <strong class="text-sm text-slate-900 whitespace-nowrap">{s.name}</strong>
+          </div>
+          <span class="text-sm font-bold text-cyan-700 whitespace-nowrap">¥{s.priceFrom}/{s.billingPeriod}</span>
+        </div>
+        <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600">
+          <span>线路：{s.lineTypes.length ? s.lineTypes.join('/') : '待核实'}</span>
+          <span>协议：{s.protocols.join('/')}</span>
+          <span>优惠码：<code>{s.discountCode ?? '暂无提供'}</code></span>
+        </div>
+        <div class="mt-3 flex gap-2">
+          <a href={`/airport-reviews/${s.slug}/`} class="jcb-btn-outline flex-1 text-xs py-1.5">查看测评</a>
+          <a href={`/go.html?id=${s.slug}`} target="_blank" rel="nofollow sponsored noopener noreferrer" class="jcb-btn-primary flex-1 text-xs py-1.5">推广入口</a>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

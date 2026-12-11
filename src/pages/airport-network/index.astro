@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RoutePortalNav from '../../components/navigation/RoutePortalNav.astro';
+---
+
+<BaseLayout
+  title="2027机场线路技术导航 - IEPL/IPLC、BGP与代理协议知识库"
+  description="系统整理机场线路技术、IEPL/IPLC专线、BGP网络、代理协议、节点稳定性、DNS解析与跨境网络知识，提供分类导航与技术教程索引。"
+  type="website"
+  updatedAt="2026-12-10"
+  isCollectionPage={true}
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '线路科普', url: '/airport-network/' }
+  ]}
+>
+  <RoutePortalNav />
+</BaseLayout>

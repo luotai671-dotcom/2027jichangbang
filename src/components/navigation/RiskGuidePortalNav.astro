@@ -1,0 +1,551 @@
+---
+import PagefindBox from '../search/PagefindBox.astro';
+import {
+  RISK_MODULES,
+  RISK_SELF_CHECKLIST,
+  RISK_LINE_MATRIX,
+  RISK_BRAND_VERIFY_STEPS,
+  RISK_PRIVACY_CHECKLIST,
+  RISK_20_QUESTIONS
+} from '../../data/risk-guide-navigation';
+---
+
+<div id="risk-portal-top" class="space-y-4">
+  <!-- Breadcrumb -->
+  <nav aria-label="面包屑导航" class="text-xs text-slate-500 flex items-center gap-1.5 flex-wrap">
+    <a href="/" class="hover:text-cyan-700 no-underline">首页</a>
+    <span aria-hidden="true">/</span>
+    <span class="text-slate-700 font-medium">避坑指南</span>
+  </nav>
+
+  <!-- Mobile: Horizontal scrollable module pills + collapsible directory -->
+  <div class="lg:hidden space-y-3">
+    <div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar" aria-label="避坑模块快捷导航">
+      {RISK_MODULES.map((mod) => (
+        <a
+          href={`#${mod.id}`}
+          data-risk-pill={mod.id}
+          class="shrink-0 inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 no-underline hover:border-cyan-500 hover:text-cyan-700 transition-colors"
+        >
+          <span class="text-cyan-700 font-semibold">{mod.code}</span>
+          <span>{mod.shortTitle}</span>
+        </a>
+      ))}
+    </div>
+
+    <div class="rounded-xl border border-slate-200 bg-white overflow-hidden">
+      <button
+        type="button"
+        id="risk-mobile-dir-toggle"
+        aria-expanded="false"
+        aria-controls="risk-mobile-dir-panel"
+        class="w-full flex items-center justify-between px-4 py-3 text-sm font-semibold text-slate-900 bg-slate-50 cursor-pointer"
+      >
+        <span>展开避坑指南知识目录（6大模块 + 实用工具）</span>
+        <span id="risk-mobile-dir-arrow" class="text-cyan-700 text-xs">展开 ▼</span>
+      </button>
+      <div id="risk-mobile-dir-panel" class="hidden border-t border-slate-200 p-3 space-y-2 text-xs">
+        <div class="grid grid-cols-1 gap-1.5">
+          {RISK_MODULES.map((mod) => (
+            <a href={`#${mod.id}`} class="block rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 font-semibold text-slate-800 no-underline hover:border-cyan-500">
+              {mod.code} {mod.title}
+            </a>
+          ))}
+        </div>
+        <div class="pt-2 border-t border-slate-200 grid grid-cols-2 gap-1.5">
+          <a href="#risk-sec-checklist" class="rounded bg-slate-50 px-2.5 py-1.5 text-slate-700 no-underline">1. 选购自查清单</a>
+          <a href="#risk-sec-cost" class="rounded bg-slate-50 px-2.5 py-1.5 text-slate-700 no-underline">2. 成本计算说明</a>
+          <a href="#risk-sec-lines" class="rounded bg-slate-50 px-2.5 py-1.5 text-slate-700 no-underline">3. 线路判断对照</a>
+          <a href="#risk-sec-verify" class="rounded bg-slate-50 px-2.5 py-1.5 text-slate-700 no-underline">4. 品牌核验步骤</a>
+          <a href="#risk-sec-privacy" class="rounded bg-slate-50 px-2.5 py-1.5 text-slate-700 no-underline">5. 隐私安全清单</a>
+          <a href="#risk-sec-20q" class="rounded bg-slate-50 px-2.5 py-1.5 text-slate-700 no-underline">6. 20个避坑问答</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PC Layout: Sticky Directory (Left) + Rich Content Area (Right) -->
+  <div class="grid grid-cols-1 lg:grid-cols-[260px_minmax(0,1fr)] gap-6 items-start">
+    <!-- Left Sticky Directory -->
+    <aside
+      aria-label="避坑指南知识目录"
+      class="hidden lg:block sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto rounded-2xl border border-slate-200 bg-white p-4 shadow-xs space-y-4"
+    >
+      <div class="flex items-center justify-between pb-2 border-b border-slate-200">
+        <span class="text-xs font-bold text-slate-900">避坑知识目录</span>
+        <button
+          type="button"
+          id="risk-toggle-all"
+          class="text-[11px] font-medium text-cyan-700 hover:underline cursor-pointer bg-transparent border-0 p-0"
+        >
+          全部收起
+        </button>
+      </div>
+
+      <nav class="space-y-1.5" id="risk-dir-nav">
+        {RISK_MODULES.map((mod, idx) => (
+          <div class="rounded-xl border border-slate-200/80 bg-slate-50/70 overflow-hidden">
+            <div class="flex items-center justify-between">
+              <a
+                href={`#${mod.id}`}
+                data-risk-dir-link={mod.id}
+                class:list={[
+                  'flex-1 flex items-center gap-1.5 px-2.5 py-2 text-xs font-semibold no-underline transition-colors',
+                  idx === 0 ? 'text-cyan-700' : 'text-slate-800 hover:text-cyan-700'
+                ]}
+              >
+                <span class="text-[11px] font-bold text-cyan-700 shrink-0">{mod.code}</span>
+                <span class="truncate">{mod.title}</span>
+              </a>
+              <button
+                type="button"
+                aria-label={`展开或收起 ${mod.title}`}
+                aria-expanded="true"
+                data-risk-dir-toggle={mod.id}
+                class="px-2 py-2 text-[11px] text-slate-500 hover:text-cyan-700 bg-transparent border-0 cursor-pointer shrink-0"
+              >
+                ▾
+              </button>
+            </div>
+            <ul
+              data-risk-dir-list={mod.id}
+              class="px-2.5 pb-2 pt-1 space-y-1 border-t border-slate-200/60"
+            >
+              {mod.knowledgeLinks.map((k) => (
+                <li>
+                  <a
+                    href={k.href}
+                    class="block rounded px-1.5 py-1 text-[11px] leading-snug text-slate-600 hover:text-cyan-700 hover:bg-cyan-50/70 no-underline transition-colors"
+                  >
+                    {k.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </nav>
+
+      <div class="pt-3 border-t border-slate-200">
+        <div class="text-[11px] font-bold text-slate-500 mb-2">实用核查工具与清单</div>
+        <ul class="space-y-1 text-xs">
+          <li><a href="#risk-sec-checklist" class="block text-slate-700 hover:text-cyan-700 no-underline py-0.5">1. 机场选购风险自查清单</a></li>
+          <li><a href="#risk-sec-cost" class="block text-slate-700 hover:text-cyan-700 no-underline py-0.5">2. 套餐成本计算说明</a></li>
+          <li><a href="#risk-sec-lines" class="block text-slate-700 hover:text-cyan-700 no-underline py-0.5">3. 机场线路判断对照表</a></li>
+          <li><a href="#risk-sec-verify" class="block text-slate-700 hover:text-cyan-700 no-underline py-0.5">4. 品牌核验五步流程</a></li>
+          <li><a href="#risk-sec-privacy" class="block text-slate-700 hover:text-cyan-700 no-underline py-0.5">5. 隐私安全检查清单</a></li>
+          <li><a href="#risk-sec-20q" class="block text-slate-700 hover:text-cyan-700 no-underline py-0.5">6. 20个常见避坑问题入口</a></li>
+        </ul>
+      </div>
+
+      <div class="pt-3 border-t border-slate-200 space-y-1.5">
+        <a href="/airport-recommendation/" class="block text-xs font-semibold text-cyan-700 hover:underline no-underline">→ 返回机场推荐核心指南</a>
+        <a href="/airport-reviews/" class="block text-xs text-slate-700 hover:text-cyan-700 no-underline">→ 23家品牌核验档案</a>
+        <button
+          type="button"
+          id="risk-back-to-top"
+          class="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 hover:border-cyan-500 hover:text-cyan-700 cursor-pointer transition-colors"
+        >
+          ↑ 返回顶部
+        </button>
+      </div>
+    </aside>
+
+    <!-- Right Main Content Area -->
+    <div class="min-w-0 space-y-6">
+      <!-- Hero -->
+      <header class="rounded-2xl border border-slate-200 bg-white p-5 md:p-6 shadow-xs">
+        <div class="inline-flex items-center gap-2 rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-xs font-semibold text-amber-800 mb-3">
+          <span>避坑指南与安全中心</span>
+          <span aria-hidden="true">·</span>
+          <span>6大风险模块 / 自查清单 / 20个高频避坑问题</span>
+        </div>
+        <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight text-slate-900">
+          机场避坑指南与科学上网安全知识库
+        </h1>
+        <p class="mt-2.5 text-sm md:text-base text-slate-600 leading-relaxed">
+          从机场选购、套餐识别、线路判断到隐私保护与网络故障排查，建立完整的科学上网决策与风险识别指南。
+        </p>
+      </header>
+
+      <!-- Pagefind Full-Site Search -->
+      <PagefindBox />
+
+      <!-- Module Filter Bar -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base font-bold text-slate-900">六大避坑与风险识别专题模块</h2>
+          <p class="text-xs text-slate-500">每个模块均直接提供核心问题拆解、识别方法、核查清单与深度文章入口</p>
+        </div>
+        <input
+          id="risk-mod-filter"
+          type="search"
+          placeholder="筛选避坑主题（如：年付、倍率、IEPL、DNS、跑路）"
+          class="sm:w-72 rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-cyan-600 focus:outline-none"
+        />
+      </div>
+
+      <!-- 6 Core Modules (Full Content Directly on Homepage) -->
+      <div class="space-y-5">
+        {RISK_MODULES.map((mod) => (
+          <section
+            id={mod.id}
+            data-risk-mod-block={mod.id}
+            data-risk-keywords={`${mod.code} ${mod.title} ${mod.coreProblem} ${mod.keywords.join(' ')} ${mod.knowledgeLinks.map((k) => k.title).join(' ')}`}
+            class="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 md:p-6 shadow-xs space-y-4"
+          >
+            <!-- Module Title & Core Problem -->
+            <div class="pb-3 border-b border-slate-200/80">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center justify-center rounded-lg bg-cyan-50 border border-cyan-200 px-2 py-0.5 text-xs font-bold text-cyan-800">
+                  模块 {mod.code}
+                </span>
+                <h2 class="text-lg md:text-xl font-bold text-slate-900">{mod.title}</h2>
+              </div>
+              <p class="mt-2 text-xs md:text-sm text-slate-600 leading-relaxed">
+                <strong class="text-slate-800">核心问题说明：</strong>{mod.coreProblem}
+              </p>
+            </div>
+
+            <!-- 5 Knowledge Entrances -->
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">专题知识入口</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                {mod.knowledgeLinks.map((k) => (
+                  <a
+                    href={k.href}
+                    class="rounded-xl border border-slate-200 bg-slate-50/70 p-3 no-underline hover:border-cyan-500 hover:bg-cyan-50/50 transition-colors"
+                  >
+                    <div class="text-xs font-bold text-slate-900">{k.title} →</div>
+                    <div class="mt-1 text-[11px] text-slate-500 leading-snug">{k.note}</div>
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            <!-- Identification Methods + Practical Checklist -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="rounded-xl border border-slate-200 bg-slate-50/60 p-4 space-y-2">
+                <h3 class="text-xs font-bold text-slate-900">具体风险识别方法</h3>
+                <ul class="space-y-1.5 text-xs text-slate-700 list-disc pl-4 leading-relaxed">
+                  {mod.identificationMethods.map((m) => (
+                    <li>{m}</li>
+                  ))}
+                </ul>
+              </div>
+              <div class="rounded-xl border border-cyan-200/80 bg-cyan-50/40 p-4 space-y-2">
+                <h3 class="text-xs font-bold text-cyan-900">实用检查清单</h3>
+                <ul class="space-y-1.5 text-xs text-slate-700 list-disc pl-4 leading-relaxed">
+                  {mod.checklist.map((c) => (
+                    <li>{c}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <!-- Independent Article Links -->
+            <div class="pt-3 border-t border-slate-200/70">
+              <div class="text-[11px] font-semibold text-slate-500 mb-1.5">独立深度文章跳转入口</div>
+              <div class="flex flex-col gap-1.5">
+                {mod.featuredArticles.map((art) => (
+                  <a href={art.href} class="inline-flex items-center gap-2 text-xs text-slate-700 hover:text-cyan-700 no-underline">
+                    <span class="shrink-0 rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-600">{art.tag}</span>
+                    <span class="hover:underline">{art.title}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </section>
+        ))}
+      </div>
+
+      <!-- =========================================================== -->
+      <!-- 6 SUBSTANTIVE PORTAL TOOLS, TABLES & CHECKLISTS ON HOMEPAGE -->
+      <!-- =========================================================== -->
+
+      <!-- 1. 机场选购风险自查清单（Interactive） -->
+      <section id="risk-sec-checklist" class="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 md:p-6 shadow-xs space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">一、机场选购风险自查清单（下单前逐项勾选）</h2>
+            <p class="mt-1 text-xs md:text-sm text-slate-600">下单任何机场套餐前，建议先完成以下 6 项核心核查：</p>
+          </div>
+          <span id="risk-chk-score" class="rounded-full bg-cyan-50 border border-cyan-200 px-3 py-1 text-xs font-bold text-cyan-800">
+            已核查 0 / 6 项
+          </span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+          {RISK_SELF_CHECKLIST.map((item) => (
+            <label class="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 cursor-pointer hover:border-cyan-500 transition-colors">
+              <input type="checkbox" data-risk-chk class="mt-0.5 h-4 w-4 accent-cyan-700 shrink-0" />
+              <span class="text-xs space-y-0.5">
+                <strong class="block text-slate-900">{item.title}</strong>
+                <span class="block text-slate-600 leading-relaxed">{item.detail}</span>
+              </span>
+            </label>
+          ))}
+        </div>
+      </section>
+
+      <!-- 2. 机场套餐成本计算说明（Interactive Calculator + Formula） -->
+      <section id="risk-sec-cost" class="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 md:p-6 shadow-xs space-y-4">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">二、机场套餐成本计算说明（含倍率折算）</h2>
+          <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">
+            低价套餐不一定真便宜。计算每 GB 实际成本时，必须把节点流量倍率考虑在内：
+            <strong class="text-slate-900">实际可用流量 = 标称流量 ÷ 常用节点平均倍率</strong>，
+            <strong class="text-slate-900">每 GB 实际成本 = 实付月费 ÷ 实际可用流量</strong>。
+            （注：不同服务商的双向计费或单节点倍率口径可能不同，以下算式仅作通用预算对比示例。）
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
+          <div class="text-xs font-bold text-slate-900">交互式每 GB 成本试算器</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <label class="space-y-1">
+              <span class="block font-medium text-slate-700">月付实付价格（元）</span>
+              <input id="calc-price" type="number" min="1" step="1" value="20" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-slate-900" />
+            </label>
+            <label class="space-y-1">
+              <span class="block font-medium text-slate-700">标称月流量（GB）</span>
+              <input id="calc-gb" type="number" min="1" step="10" value="100" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-slate-900" />
+            </label>
+            <label class="space-y-1">
+              <span class="block font-medium text-slate-700">常用节点平均倍率</span>
+              <select id="calc-mult" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-slate-900">
+                <option value="0.5">0.5x（半倍省流量）</option>
+                <option value="1" selected>1x（标准倍率）</option>
+                <option value="1.5">1.5x（轻度高倍率）</option>
+                <option value="2">2x（双倍扣费）</option>
+                <option value="3">3x（高倍率专线）</option>
+              </select>
+            </label>
+          </div>
+          <div id="calc-output" class="rounded-lg bg-cyan-50 border border-cyan-200 px-3.5 py-2.5 text-xs text-cyan-900 font-medium">
+            试算结果：实际可用流量约 100.0 GB，每 GB 实际成本约 ¥0.200/GB。
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 机场线路判断对照表 -->
+      <section id="risk-sec-lines" class="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 md:p-6 shadow-xs space-y-3">
+        <h2 class="text-xl font-bold text-slate-900">三、机场线路判断对照表（IEPL / IPLC / BGP中转 / 直连）</h2>
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-left text-xs border-collapse min-w-[620px]">
+            <thead class="bg-slate-50 text-slate-700">
+              <tr>
+                <th class="p-3 font-bold border-b border-slate-200">线路类型</th>
+                <th class="p-3 font-bold border-b border-slate-200">传输路径特征</th>
+                <th class="p-3 font-bold border-b border-slate-200">晚高峰稳定性</th>
+                <th class="p-3 font-bold border-b border-slate-200">常见成本档位</th>
+                <th class="p-3 font-bold border-b border-slate-200">核查与避坑要点</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              {RISK_LINE_MATRIX.map((row) => (
+                <tr>
+                  <td class="p-3 font-bold text-slate-900 whitespace-nowrap">{row.type}</td>
+                  <td class="p-3 text-slate-600 leading-relaxed">{row.path}</td>
+                  <td class="p-3 text-slate-700">{row.peakStability}</td>
+                  <td class="p-3 text-slate-600">{row.costLevel}</td>
+                  <td class="p-3 text-cyan-800 leading-relaxed">{row.trap}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 4. 品牌核验步骤 -->
+      <section id="risk-sec-verify" class="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 md:p-6 shadow-xs space-y-3">
+        <h2 class="text-xl font-bold text-slate-900">四、机场品牌五步核验流程</h2>
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-2.5">
+          {RISK_BRAND_VERIFY_STEPS.map((s) => (
+            <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 text-xs space-y-1.5">
+              <div class="font-bold text-cyan-800">{s.step}</div>
+              <p class="text-slate-600 leading-relaxed">{s.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- 5. 隐私安全检查清单 -->
+      <section id="risk-sec-privacy" class="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 md:p-6 shadow-xs space-y-3">
+        <h2 class="text-xl font-bold text-slate-900">五、隐私安全检查清单（日常防护六准则）</h2>
+        <ul class="grid grid-cols-1 md:grid-cols-2 gap-2.5 list-none p-0 m-0">
+          {RISK_PRIVACY_CHECKLIST.map((item, i) => (
+            <li class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 text-xs text-slate-700 flex items-start gap-2.5 leading-relaxed">
+              <span class="shrink-0 inline-flex items-center justify-center w-5 h-5 rounded-full bg-cyan-50 border border-cyan-200 text-[11px] font-bold text-cyan-800">
+                {i + 1}
+              </span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <!-- 6. 20个常见避坑问题入口 -->
+      <section id="risk-sec-20q" class="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 md:p-6 shadow-xs space-y-4">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">六、20个常见避坑问题快速入口</h2>
+          <p class="mt-1 text-xs md:text-sm text-slate-600">点击任意问题卡片即可直达对应完整分析与操作教程页面</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          {RISK_20_QUESTIONS.map((item) => (
+            <a
+              href={item.href}
+              class="group rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 no-underline hover:border-cyan-500 hover:bg-cyan-50/50 transition-colors"
+            >
+              <div class="text-xs md:text-sm font-bold text-slate-900 group-hover:text-cyan-700 leading-snug">
+                {item.q}
+              </div>
+              <p class="mt-1.5 text-xs text-slate-600 leading-relaxed">{item.summary}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    // 1. Mobile directory toggle
+    var mobileToggle = document.getElementById('risk-mobile-dir-toggle');
+    var mobilePanel = document.getElementById('risk-mobile-dir-panel');
+    var mobileArrow = document.getElementById('risk-mobile-dir-arrow');
+    if (mobileToggle && mobilePanel) {
+      mobileToggle.addEventListener('click', function () {
+        var hidden = mobilePanel.classList.contains('hidden');
+        mobilePanel.classList.toggle('hidden', !hidden);
+        mobileToggle.setAttribute('aria-expanded', hidden ? 'true' : 'false');
+        if (mobileArrow) mobileArrow.textContent = hidden ? '收起 ▲' : '展开 ▼';
+      });
+    }
+
+    // 2. Desktop directory expand / collapse
+    var toggleButtons = document.querySelectorAll('[data-risk-dir-toggle]');
+    var toggleAllBtn = document.getElementById('risk-toggle-all');
+
+    function setExpanded(id, expanded) {
+      var list = document.querySelector('[data-risk-dir-list="' + id + '"]');
+      var btn = document.querySelector('[data-risk-dir-toggle="' + id + '"]');
+      if (!list || !btn) return;
+      list.classList.toggle('hidden', !expanded);
+      btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      btn.textContent = expanded ? '▾' : '▸';
+    }
+
+    toggleButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var id = btn.getAttribute('data-risk-dir-toggle');
+        var expanded = btn.getAttribute('aria-expanded') === 'true';
+        setExpanded(id, !expanded);
+      });
+    });
+
+    if (toggleAllBtn) {
+      var allExpanded = true;
+      toggleAllBtn.addEventListener('click', function () {
+        allExpanded = !allExpanded;
+        toggleButtons.forEach(function (btn) {
+          setExpanded(btn.getAttribute('data-risk-dir-toggle'), allExpanded);
+        });
+        toggleAllBtn.textContent = allExpanded ? '全部收起' : '全部展开';
+      });
+    }
+
+    // 3. Active module highlight
+    var dirLinks = document.querySelectorAll('[data-risk-dir-link]');
+    var pills = document.querySelectorAll('[data-risk-pill]');
+    var modBlocks = document.querySelectorAll('[data-risk-mod-block]');
+
+    function highlightMod(activeId) {
+      dirLinks.forEach(function (link) {
+        var active = link.getAttribute('data-risk-dir-link') === activeId;
+        link.classList.toggle('text-cyan-700', active);
+        link.classList.toggle('text-slate-800', !active);
+      });
+      pills.forEach(function (pill) {
+        var active = pill.getAttribute('data-risk-pill') === activeId;
+        pill.classList.toggle('border-cyan-600', active);
+        pill.classList.toggle('bg-cyan-50', active);
+      });
+    }
+
+    if ('IntersectionObserver' in window && modBlocks.length > 0) {
+      var observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var id = entry.target.getAttribute('data-risk-mod-block');
+              if (id) highlightMod(id);
+            }
+          });
+        },
+        { rootMargin: '-20% 0px -65% 0px', threshold: 0.01 }
+      );
+      modBlocks.forEach(function (b) { observer.observe(b); });
+    }
+
+    // 4. Module quick filter
+    var filterInput = document.getElementById('risk-mod-filter');
+    if (filterInput) {
+      filterInput.addEventListener('input', function () {
+        var q = filterInput.value.trim().toLowerCase();
+        modBlocks.forEach(function (block) {
+          if (!q) {
+            block.classList.remove('hidden');
+            return;
+          }
+          var text = (block.getAttribute('data-risk-keywords') || '').toLowerCase();
+          block.classList.toggle('hidden', text.indexOf(q) === -1);
+        });
+      });
+    }
+
+    // 5. Interactive self-checklist counter
+    var chkInputs = document.querySelectorAll('[data-risk-chk]');
+    var chkScore = document.getElementById('risk-chk-score');
+    function updateChecklist() {
+      var checked = 0;
+      chkInputs.forEach(function (el) {
+        if (el.checked) checked++;
+      });
+      if (chkScore) {
+        chkScore.textContent = '已核查 ' + checked + ' / ' + chkInputs.length + ' 项';
+      }
+    }
+    chkInputs.forEach(function (el) {
+      el.addEventListener('change', updateChecklist);
+    });
+
+    // 6. Interactive per-GB cost calculator
+    var priceEl = document.getElementById('calc-price');
+    var gbEl = document.getElementById('calc-gb');
+    var multEl = document.getElementById('calc-mult');
+    var outEl = document.getElementById('calc-output');
+
+    function updateCalc() {
+      if (!priceEl || !gbEl || !multEl || !outEl) return;
+      var price = parseFloat(priceEl.value) || 0;
+      var gb = parseFloat(gbEl.value) || 1;
+      var mult = parseFloat(multEl.value) || 1;
+      var effectiveGb = gb / mult;
+      var perGb = effectiveGb > 0 ? price / effectiveGb : 0;
+      outEl.textContent = '试算结果：实际可用流量约 ' + effectiveGb.toFixed(1) + ' GB，每 GB 实际成本约 ¥' + perGb.toFixed(3) + '/GB。';
+    }
+    [priceEl, gbEl, multEl].forEach(function (el) {
+      if (el) el.addEventListener('input', updateCalc);
+      if (el) el.addEventListener('change', updateCalc);
+    });
+
+    // 7. Back to top
+    var topBtn = document.getElementById('risk-back-to-top');
+    if (topBtn) {
+      topBtn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+  })();
+</script>

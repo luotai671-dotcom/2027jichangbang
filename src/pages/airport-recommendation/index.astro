@@ -1,0 +1,154 @@
+---
+import CategoryLayout from '../../layouts/CategoryLayout.astro';
+import BrandRankingSection from '../../components/brand/BrandRankingSection.astro';
+import HomeSectionBlock, { type HomepageSection } from '../../components/homepage/HomeSectionBlock.astro';
+import sectionsData from '../../data/homepage-sections.json';
+import servicesData from '../../data/services.json';
+import type { ServiceItem } from '../../components/brand/BrandCard.astro';
+
+const sections = (sectionsData.sections as HomepageSection[]).filter((s) => s.order <= 2);
+const services = servicesData.services as ServiceItem[];
+const lowTier = services.filter((s) => s.priceFrom <= 10);
+const midTier = services.filter((s) => s.priceFrom > 10 && s.priceFrom <= 18);
+const highTier = services.filter((s) => s.priceFrom > 18);
+const ieplCount = services.filter((s) => s.lineTypes.some((l) => l.includes('IEPL'))).length;
+const iplcCount = services.filter((s) => s.lineTypes.some((l) => l.includes('IPLC'))).length;
+const pendingLineCount = services.filter((s) => s.lineTypes.length === 0).length;
+
+const clusterLinks = [
+  { title: '2027机场排行榜', url: '/airport-ranking/', desc: '1-23固定商业展示位与比较方法' },
+  { title: '23家机场评测中心', url: '/airport-reviews/', desc: '资料型评测档案与横向对比' },
+  { title: '机场价格与套餐对比', url: '/airport-pricing/', desc: '月付/年付成本与优惠码核算' },
+  { title: 'IEPL与IPLC线路专题', url: '/airport-network/', desc: '专线技术差异与直连对比' },
+  { title: '机场测速与稳定性指南', url: '/airport-speed-test/', desc: '单线程测速、延迟与丢包排查' },
+  { title: '客户端使用教程', url: '/airport-tutorials/', desc: 'Clash Verge Rev / Mihomo / Shadowrocket' },
+  { title: '机场避坑与风险指南', url: '/airport-risk-guide/', desc: '跑路预警、隐私边界与安全防护' },
+  { title: 'VPN推荐与机场对比', url: '/vpn-guide/', desc: '传统VPN与代理机场成本架构差异' }
+];
+---
+
+<CategoryLayout
+  title="机场推荐 — 2027年四维筛选标准、价格分布与23家品牌入口"
+  keyword="机场推荐"
+  description="2027机场榜核心「机场推荐」专题：完整拆解机场四维筛选标准、23家品牌价格区间、IEPL/IPLC线路架构说明、资料型评测声明与风险控制指南。"
+  summary="选择机场的核心原则是「场景匹配 + 月付试水 + 风险可控」。新用户建议优先选择支持单月付费、具备 IEPL/IPLC 专线或稳定中转、且原生兼容 Clash Verge Rev / Shadowrocket 等开源正版客户端的服务。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '机场推荐' }]}
+  updatedAt="2026-12-10"
+>
+  <section class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 shadow-sm mb-6">
+    <h2 class="mt-0 text-xl font-bold text-slate-900">一、2027年机场推荐四维筛选标准</h2>
+    <p class="text-sm leading-relaxed text-slate-600">
+      面对市面上众多机场服务，仅看单次测速截图或宣传口号极易踩坑。2027机场榜建议从以下四个可核实维度建立统一筛选标准：
+    </p>
+    <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+        <h3 class="mt-0 mb-1.5 text-sm font-bold text-slate-900">1. 线路架构与抗拥塞能力</h3>
+        <p class="m-0 text-xs leading-relaxed text-slate-600">
+          优先关注披露为 IEPL 国际以太网专线、IPLC 专线或优质多线 BGP 中转的方案，尽量避免纯普通公网直连作为唯一主力。
+        </p>
+      </div>
+      <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+        <h3 class="mt-0 mb-1.5 text-sm font-bold text-slate-900">2. 月付门槛与流量倍率透明度</h3>
+        <p class="m-0 text-xs leading-relaxed text-slate-600">
+          首次接入任何品牌均应坚持单月周期试水，并核实主力香港、日本、新加坡节点的流量倍率是否为 1x。
+        </p>
+      </div>
+      <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+        <h3 class="mt-0 mb-1.5 text-sm font-bold text-slate-900">3. 协议与开源客户端兼容性</h3>
+        <p class="m-0 text-xs leading-relaxed text-slate-600">
+          全库 23 家收录品牌均支持 VLESS 协议，可原生导入 Clash Verge Rev、Mihomo Party、v2rayN、Shadowrocket 与 sing-box，无需安装不明闭源软件。
+        </p>
+      </div>
+      <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+        <h3 class="mt-0 mb-1.5 text-sm font-bold text-slate-900">4. 资料透明度与证据边界</h3>
+        <p class="m-0 text-xs leading-relaxed text-slate-600">
+          严格区分「资料型评测」与「真实实测」，未取得可追溯连续晚高峰测速证据前，对缺失项一律标记待核实，绝不虚构速度与评价。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 shadow-sm mb-6">
+    <h2 class="mt-0 text-xl font-bold text-slate-900">二、23家品牌价格区间与线路分布（实时读取品牌库）</h2>
+    <p class="text-sm leading-relaxed text-slate-600">
+      以下统计直接读取自 <code>src/data/services.json</code> 已核实档案，帮助不同预算用户在月付起步阶段快速定位候选品牌：
+    </p>
+    <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
+      <div class="rounded-xl border border-cyan-100 bg-cyan-50/50 p-4">
+        <div class="text-xs font-semibold text-cyan-800">入门试水档（¥8–¥10/月）</div>
+        <div class="mt-1 text-2xl font-extrabold text-slate-900">{lowTier.length} 家品牌</div>
+        <p class="mt-1.5 mb-0 text-xs text-slate-600">
+          包含：{lowTier.map((b) => b.name).join('、')}。适合学生科研、轻度检索与低预算月付试水。
+        </p>
+      </div>
+      <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+        <div class="text-xs font-semibold text-slate-700">中档均衡档（¥15–¥18/月）</div>
+        <div class="mt-1 text-2xl font-extrabold text-slate-900">{midTier.length} 家品牌</div>
+        <p class="mt-1.5 mb-0 text-xs text-slate-600">
+          包含：{midTier.map((b) => b.name).join('、')}。覆盖多类 IEPL 与 IPLC 专线起步方案。
+        </p>
+      </div>
+      <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+        <div class="text-xs font-semibold text-slate-700">中高专线档（¥20–¥30/月）</div>
+        <div class="mt-1 text-2xl font-extrabold text-slate-900">{highTier.length} 家品牌</div>
+        <p class="mt-1.5 mb-0 text-xs text-slate-600">
+          包含：{highTier.map((b) => b.name).join('、')}。多数标注 IPLC/IEPL 专线，建议核对流量配额。
+        </p>
+      </div>
+    </div>
+    <p class="mt-4 mb-0 text-xs text-slate-600">
+      <strong>线路标注概览：</strong>已披露包含 IEPL 的品牌共 {ieplCount} 家，标注 IPLC 专线的品牌共 {iplcCount} 家，线路信息待核实 {pendingLineCount} 家（边缘节点）。
+      进一步了解技术差异，请阅读 <a href="/airport-network/iepl-vs-iplc/" class="text-cyan-700 hover:underline">IEPL和IPLC有什么区别</a> 与 <a href="/airport-network/transit-vs-direct/" class="text-cyan-700 hover:underline">中转与直连对比</a>。
+    </p>
+  </section>
+
+  <section class="rounded-2xl border border-amber-200 bg-amber-50/50 p-5 sm:p-6 mb-6">
+    <h2 class="mt-0 text-lg font-bold text-slate-900">三、风险说明与商业推广披露</h2>
+    <ul class="m-0 pl-5 text-xs sm:text-sm leading-relaxed text-slate-700 space-y-1.5">
+      <li><strong>商业排序披露</strong>：下方 1–23 展示位属于本站固定商业展示顺序（主推品牌：闪电鼠），不代表第三方客观实测排名。</li>
+      <li><strong>资料型评测边界</strong>：当前 23 家品牌页面均为「资料型评测」，仅基于已录入的公开起步价格、线路、协议与优惠码撰写，不虚构任何测速数据。</li>
+      <li><strong>消费风控原则</strong>：严禁首次使用即购买年付或终身套餐，避免使用来历不明的免费机场，重要需求建议配置主备双月付方案。</li>
+    </ul>
+  </section>
+
+  <div class="space-y-6 mb-6">
+    {sections.map((section) => (
+      <HomeSectionBlock section={section} />
+    ))}
+  </div>
+
+  <BrandRankingSection />
+
+  <section class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 shadow-sm mt-6">
+    <h2 class="mt-0 text-xl font-bold text-slate-900">四、全站核心主题集群入口</h2>
+    <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {clusterLinks.map((c) => (
+        <a href={c.url} class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 no-underline hover:border-cyan-500 hover:bg-white transition-colors">
+          <div class="text-sm font-bold text-slate-900">{c.title}</div>
+          <div class="mt-1 text-xs text-slate-600">{c.desc}</div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 shadow-sm mt-6">
+    <h2 class="mt-0 text-xl font-bold text-slate-900">五、机场推荐常见问题（FAQ）</h2>
+    <div class="space-y-4 mt-4 text-sm text-slate-700">
+      <div>
+        <h3 class="m-0 text-sm font-bold text-slate-900">1. 新手第一次选机场最应该看哪三个指标？</h3>
+        <p class="mt-1 mb-0 text-xs sm:text-sm text-slate-600">第一看是否支持单月试水且起步价可控（如 8–15 元/月）；第二看是否具备 IEPL/IPLC 专线或稳定中转；第三看是否提供原生 VLESS/Clash 订阅。</p>
+      </div>
+      <div>
+        <h3 class="m-0 text-sm font-bold text-slate-900">2. 为什么不建议直接看排名买年付？</h3>
+        <p class="mt-1 mb-0 text-xs sm:text-sm text-slate-600">本地宽带运营商与机场入口的契合度因地区而异，加上行业存在运维变动风险，先买 1 个月实测晚高峰体验是最稳妥的风控手段。</p>
+      </div>
+      <div>
+        <h3 class="m-0 text-sm font-bold text-slate-900">3. 2027机场榜的 23 家品牌排序会随机变化吗？</h3>
+        <p class="mt-1 mb-0 text-xs sm:text-sm text-slate-600">不会。1–23 位为固定商业展示位顺序，构建与刷新均保持严格一致，并在各页面明确披露与客观实测的区分。</p>
+      </div>
+    </div>
+    <p class="mt-5 mb-0 text-xs text-slate-500">
+      资料来源：<code>src/data/services.json</code>、<code>src/data/articles.json</code> ｜ 最后更新：2026-12-10
+    </p>
+  </section>
+</CategoryLayout>

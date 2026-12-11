@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="联系方式与资料纠错 — 2027机场榜"
+  description="2027机场榜编辑部官方反馈与资料纠错指引，用于提交品牌价格变动、优惠码失效核实、教程勘误及页面错误反馈。"
+  type="website"
+  updatedAt="2026-12-10"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '联系方式', url: '/contact/' }
+  ]}
+>
+  <article class="mx-auto max-w-4xl rounded-2xl border border-slate-200 bg-white p-6 md:p-8 shadow-xs space-y-5">
+    <header class="border-b border-slate-200 pb-4">
+      <h1 class="text-2xl md:text-3xl font-extrabold text-slate-900">联系方式与资料勘误</h1>
+      <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+        如果您发现本站收录的 23 家机场品牌起步价格、优惠码、线路资料或客户端教程存在信息过期或错误，欢迎通过以下规范流程向编辑部反馈核实。
+      </p>
+    </header>
+
+    <section class="space-y-2 text-sm text-slate-700 leading-relaxed">
+      <h2 class="text-lg font-bold text-slate-900">一、受理范围</h2>
+      <ul class="list-disc pl-5 space-y-1.5">
+        <li>品牌套餐价格调整、优惠码过期或线路协议变更纠错。</li>
+        <li>主流客户端（Clash Verge Rev、Shadowrocket、v2rayN、v2rayNG、sing-box）版本界面变化勘误。</li>
+        <li>网站页面排版异常、搜索索引问题或无效链接反馈。</li>
+      </ul>
+    </section>
+
+    <section class="space-y-2 text-sm text-slate-700 leading-relaxed">
+      <h2 class="text-lg font-bold text-slate-900">二、编辑部核查说明</h2>
+      <p>
+        本站仅收录可核验的公开产品资料。所有勘误建议在编辑部完成交叉复核后，将同步更新对应品牌档案、教程正文及全站更新时间，并在 <a href="/changelog/" class="text-cyan-700 hover:underline">网站更新日志</a> 中记录。
+      </p>
+    </section>
+  </article>
+</BaseLayout>

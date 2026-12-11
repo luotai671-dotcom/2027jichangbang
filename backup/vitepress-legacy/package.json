@@ -1,0 +1,28 @@
+{
+  "name": "2027jichangbang",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "2027机场榜 — 原创中文机场推荐与评测内容平台",
+  "scripts": {
+    "dev": "vitepress dev docs",
+    "build": "npm run seo:validate && vitepress build docs && npx pagefind --site .vitepress/dist && tsx scripts/seo-postbuild.ts",
+    "preview": "vitepress preview docs",
+    "test": "tsx scripts/validate-keyword-map.ts && tsx scripts/validate-brand-data.ts && tsx scripts/validate-brand-ranking.ts && tsx scripts/check-referral-links.ts && tsx scripts/check-review-word-count.ts && tsx scripts/check-review-evidence.ts && tsx scripts/check-homepage-brands.ts && tsx scripts/check-brand-links.ts && tsx scripts/check-brand-keywords.ts && tsx scripts/check-duplicate-content.ts && tsx scripts/internal-link-generator.ts && tsx scripts/seo-audit.ts && tsx scripts/check-performance.ts",
+    "seo:dashboard": "tsx scripts/generate-dashboard.ts",
+    "seo:update": "tsx scripts/update-keyword-status.ts",
+    "seo:validate": "tsx scripts/validate-keyword-map.ts",
+    "seo:audit": "tsx scripts/seo-audit.ts",
+    "seo:indexnow": "tsx scripts/indexnow-submit.ts",
+    "content:generate": "tsx scripts/content-generator.ts",
+    "content:sync": "tsx scripts/content-status-sync.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "pagefind": "^1.3.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitepress": "^1.6.3",
+    "vue": "^3.5.13"
+  }
+}

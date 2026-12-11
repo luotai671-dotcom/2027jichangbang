@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="网站更新日志 — 2027机场榜"
+  description="记录2027机场榜内容矩阵建设、23家品牌档案核验、客户端图文教程重构及全站SEO架构升级历程。"
+  type="website"
+  updatedAt="2026-12-10"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '网站更新日志', url: '/changelog/' }
+  ]}
+>
+  <article class="mx-auto max-w-4xl rounded-2xl border border-slate-200 bg-white p-6 md:p-8 shadow-xs space-y-5">
+    <header class="border-b border-slate-200 pb-4">
+      <h1 class="text-2xl md:text-3xl font-extrabold text-slate-900">网站更新日志</h1>
+      <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+        持续记录 2027机场榜的框架升级、品牌档案核对、专题门户重构与原创深度教程发布进度。
+      </p>
+    </header>
+
+    <ol class="space-y-4 list-none p-0 m-0 text-sm text-slate-700">
+      <li class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-1">
+        <div class="text-xs font-bold text-cyan-800">2026-12-10 · 全站 SEO 矩阵页脚与基础服务页上线</div>
+        <p class="m-0">将全站页脚升级为五大响应式 SEO 栏目，补充关于本站、联系方式、隐私政策、免责声明与更新日志页面。</p>
+      </li>
+      <li class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-1">
+        <div class="text-xs font-bold text-cyan-800">2026-12-10 · 避坑指南门户与 30 篇独立风险内容矩阵完成</div>
+        <p class="m-0">重构 `/airport-risk-guide/` 六大风险模块与交互自查工具，并发布 30 篇独立深度避坑文章。</p>
+      </li>
+      <li class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-1">
+        <div class="text-xs font-bold text-cyan-800">2026-12-10 · 使用教程门户、8 大客户端专题与原创 SVG 示意图上线</div>
+        <p class="m-0">重构 `/airport-tutorials/` 三栏导航与 8 大主体部分，新增 8 个客户端独立专题页及 5 张原创流程示意图。</p>
+      </li>
+      <li class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-1">
+        <div class="text-xs font-bold text-cyan-800">2026-12-10 · 线路科普门户与全站 20 大板块深度内容升级</div>
+        <p class="m-0">完成 `/airport-network/` 三栏知识导航门户改造，以及 23 家固定品牌资料型评测与全站深度内容建设。</p>
+      </li>
+    </ol>
+  </article>
+</BaseLayout>

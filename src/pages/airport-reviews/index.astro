@@ -1,0 +1,14 @@
+---
+import CategoryLayout from '../../layouts/CategoryLayout.astro';
+import BrandRankingSection from '../../components/brand/BrandRankingSection.astro';
+---
+
+<CategoryLayout
+  title="机场评测中心 — 23家品牌资料型评测档案"
+  keyword="机场评测"
+  description="2027机场榜评测中心：汇总23家机场品牌基础参数、优惠码与独立资料型评测入口。"
+  summary="所有23家品牌评测均统一读取 src/data/services.json，现阶段明确标为「资料型评测」，绝不编造测试速度或用户评价。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '机场评测' }]}
+>
+  <BrandRankingSection />
+</CategoryLayout>
