@@ -24,7 +24,7 @@ const {
   isCollectionPage = false
 } = Astro.props;
 
-const siteUrl = import.meta.env.SITE_URL?.trim().replace(/\/+$/, '') || process.env.SITE_URL?.trim().replace(/\/+$/, '') || '';
+const siteUrl = import.meta.env.SITE_URL?.trim().replace(/\/+$/, '') || process.env.SITE_URL?.trim().replace(/\/+$/, '') || 'https://2027jichangbang.top';
 const hasDomain = Boolean(siteUrl);
 const canonicalUrl = hasDomain ? `${siteUrl}${pathname}` : undefined;
 

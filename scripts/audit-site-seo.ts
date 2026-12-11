@@ -3,7 +3,7 @@ import path from 'node:path';
 
 const ROOT = process.cwd();
 const DIST_DIR = path.join(ROOT, 'dist');
-const siteUrl = process.env.SITE_URL?.trim().replace(/\/+$/, '') || '';
+const siteUrl = process.env.SITE_URL?.trim().replace(/\/+$/, '') || 'https://2027jichangbang.top';
 
 function walkHtmlFiles(dir: string): string[] {
   const results: string[] = [];

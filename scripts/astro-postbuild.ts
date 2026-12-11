@@ -3,7 +3,7 @@ import path from 'node:path';
 
 const ROOT = process.cwd();
 const DIST_DIR = path.join(ROOT, 'dist');
-const siteUrl = process.env.SITE_URL?.trim().replace(/\/+$/, '') || '';
+const siteUrl = process.env.SITE_URL?.trim().replace(/\/+$/, '') || 'https://2027jichangbang.top';
 const indexNowKey = process.env.INDEXNOW_KEY?.trim() || '';
 const TODAY = '2026-12-10';
 
