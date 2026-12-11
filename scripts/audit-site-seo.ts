@@ -117,7 +117,12 @@ function main(): void {
     while ((m = hrefRegex.exec(htmlNoScripts)) !== null) {
       const target = m[1];
       if (/^(https?:|mailto:|tel:|javascript:)/i.test(target) || target.includes('${')) continue;
-      if (target.includes('_astro/') || target.includes('pagefind/') || target.endsWith('logo.svg')) {
+      if (
+        target.includes('_astro/') ||
+        target.includes('pagefind/') ||
+        target.endsWith('logo.svg') ||
+        (!siteUrl && target.endsWith('sitemap.xml'))
+      ) {
         continue;
       }
       let resolvedFile: string;
